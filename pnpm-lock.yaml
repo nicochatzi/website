@@ -381,8 +381,8 @@ packages:
         optional: true
 
   '@htz/halo-demo@file:vendor/halo-demo.tgz':
-    resolution: {integrity: sha512-nu0pVysfFEusyHbOu1jTMzkI7H2whG7FnzwYd6jVmqpA/cuF/+G+ZqUa8qPbUdrUDxxRG5THgScOR/jo3qJE+Q==, tarball: file:vendor/halo-demo.tgz}
-    version: 0.1.0-git.2083dc76a0488f6ae098ec078437cba9de74a7c4
+    resolution: {integrity: sha512-HBf+/9lkdkZNZs7KxsfpW6F+0Fu29Su4+DBeMIlmVxys7/CO2HugwIuYRJTp8MMzKMt2Ansqu3p+wVwRmcJDEw==, tarball: file:vendor/halo-demo.tgz}
+    version: 0.1.0-git.d35b50dee5b2f9dc5306b94010124b005d865231
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
