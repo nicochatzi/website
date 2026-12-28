@@ -3,11 +3,8 @@ import { ChevronDown } from "react-feather";
 
 export function AppSelect(props: ComponentProps<"select">) {
   return (
-    <span className="relative inline-flex max-w-full min-w-0 text-link">
-      <select
-        {...props}
-        className="min-h-9 w-full appearance-none rounded border border-muted/40 bg-transparent ps-2 pe-7 text-link hover:border-link"
-      />
+    <span className="relative inline-flex max-w-full min-w-0 text-action">
+      <select {...props} className="control w-full appearance-none ps-2 pe-7" />
       <ChevronDown
         aria-hidden="true"
         size={14}

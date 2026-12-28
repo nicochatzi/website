@@ -5,7 +5,6 @@ import Document, {
   Main,
   NextScript,
 } from "next/document";
-import { jetbrains } from "@/lib/fonts";
 
 export default class MyDocument extends Document {
   static async getInitialProps(ctx: DocumentContext) {
@@ -15,7 +14,7 @@ export default class MyDocument extends Document {
 
   render() {
     return (
-      <Html lang="en" className={jetbrains.variable}>
+      <Html lang="en">
         <Head>
           <meta
             httpEquiv="Content-Security-Policy"

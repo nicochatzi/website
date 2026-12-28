@@ -13,7 +13,7 @@ export const PostList: React.FC<PostListProps> = ({ posts }) => (
       <li key={post.slug} className="border-t border-line py-4">
         <article className="flex flex-col items-start gap-1.5 sm:flex-row sm:justify-between sm:gap-6">
           <div className="min-w-0">
-            <h2 className="text-xl leading-snug font-bold text-link hover:text-heading">
+            <h2 className="text-xl leading-snug font-bold text-action hover:text-signal">
               <Link href={`/posts/${post.slug}`}>{post.title}</Link>
             </h2>
             <time

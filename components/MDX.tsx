@@ -16,7 +16,7 @@ const createCustomHeader = (Tag: HeadingTag) => {
     if (id) {
       return (
         <Link href={`#${id}`} className="no-underline">
-          <Tag id={id} className="text-link hover:text-heading" {...rest} />
+          <Tag id={id} className="text-action hover:text-signal" {...rest} />
         </Link>
       );
     }

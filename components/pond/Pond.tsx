@@ -167,14 +167,14 @@ export function Pond() {
 
   return (
     <div>
-      <div className="overflow-hidden rounded border border-muted/35">
+      <div className="overflow-hidden rounded-(--corner-outer)">
         <div ref={field} className="relative aspect-[8/5] bg-well/60">
           <button
             type="button"
             disabled={!ready}
             aria-label="Drop a stone"
             aria-describedby="pond-guide"
-            className="absolute inset-0 block h-full w-full touch-none cursor-crosshair bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-muted)_18%,transparent)_1px,transparent_1px)] bg-size-[24px_24px] focus-visible:outline-offset-[-3px]"
+            className="absolute inset-0 block h-full w-full touch-none cursor-crosshair bg-[radial-gradient(circle,color-mix(in_srgb,var(--muted)_18%,transparent)_1px,transparent_1px)] bg-size-[24px_24px] focus-visible:outline-offset-[-3px]"
             onPointerDown={(e) => {
               if (!e.isPrimary || e.button !== 0) return;
               e.currentTarget.setPointerCapture(e.pointerId);
@@ -201,14 +201,14 @@ export function Pond() {
           >
             <canvas
               ref={canvas}
-              className="pointer-events-none block h-full w-full text-link"
+              className="pointer-events-none block h-full w-full text-action"
             />
           </button>
           <span
             ref={marker}
             aria-hidden="true"
             hidden={!alive}
-            className="pointer-events-none absolute left-1/2 top-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-heading"
+            className="pointer-events-none absolute left-1/2 top-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal"
           />
           {chord?.notes.map((pickup, i) => (
             <button
@@ -221,7 +221,7 @@ export function Pond() {
                 left: `${locations[i].x * 100}%`,
                 top: `${locations[i].y * 100}%`,
               }}
-              className="absolute flex size-10 -translate-x-1/2 -translate-y-1/2 touch-none cursor-grab items-center justify-center rounded-full text-link active:cursor-grabbing"
+              className="absolute flex size-10 -translate-x-1/2 -translate-y-1/2 touch-none cursor-grab items-center justify-center rounded-full text-action active:cursor-grabbing"
               onPointerDown={(e) => {
                 if (!e.isPrimary || e.button !== 0 || !field.current) return;
                 e.currentTarget.setPointerCapture(e.pointerId);
@@ -272,7 +272,7 @@ export function Pond() {
                   rings.current[i] = el;
                 }}
                 aria-hidden="true"
-                className="pointer-events-none absolute size-7 rounded-full border border-heading opacity-0"
+                className="pointer-events-none absolute size-7 rounded-full border border-signal opacity-0"
               />
               <span
                 aria-hidden="true"
@@ -283,7 +283,7 @@ export function Pond() {
             </button>
           ))}
         </div>
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-muted/25 px-4 py-3 text-xs sm:text-sm">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3 bg-panel px-4 py-3 text-xs sm:text-sm">
           <div className="flex max-w-full items-center gap-2">
             <AppSelect
               aria-label="Chord root"
@@ -320,7 +320,7 @@ export function Pond() {
           <label className="flex min-w-28 flex-1 flex-col gap-1">
             <span className="flex justify-between text-muted">
               damping{" "}
-              <span className="text-link">{Math.round(damping * 100)}%</span>
+              <span className="text-action">{Math.round(damping * 100)}%</span>
             </span>
             <input
               type="range"
@@ -329,7 +329,7 @@ export function Pond() {
               min="0"
               max="100"
               value={Math.round(damping * 100)}
-              className="h-5 w-full accent-link"
+              className="h-5 w-full accent-action"
               onChange={(e) => {
                 loss.current = e.target.valueAsNumber / 100;
                 setDamping(loss.current);
@@ -347,7 +347,7 @@ export function Pond() {
                 setAlive(swimming.current);
                 if (swimming.current) startFrames.current?.();
               }}
-              className="min-h-9 rounded border border-muted/40 px-3 text-link hover:border-link aria-pressed:border-link disabled:opacity-50"
+              className="control"
             >
               alive {alive ? "on" : "off"}
             </button>
@@ -357,7 +357,7 @@ export function Pond() {
               aria-label="Sound"
               aria-pressed={audible}
               onClick={toggleSound}
-              className="min-h-9 rounded border border-muted/40 px-3 text-link hover:border-link aria-pressed:border-link disabled:opacity-50"
+              className="control"
             >
               sound {audible ? "on" : "off"}
             </button>
@@ -370,7 +370,7 @@ export function Pond() {
         changes one pickup note at a time.
       </p>
       {error && (
-        <p role="alert" className="mt-2 text-sm text-heading">
+        <p role="alert" className="mt-2 text-sm text-coral">
           {error}
         </p>
       )}

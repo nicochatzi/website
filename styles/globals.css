@@ -1,10 +1,11 @@
 @import "tailwindcss";
-@import "./htz.css";
+@import "@htz/design/htz.css";
+@import "@htz/design/scale.css";
 @plugin "@tailwindcss/typography";
 
 @variant dark (&:is(.dark *));
 
-/* Colours come from htz.css. These names make them Tailwind classes. */
+/* Colours come from @htz/design. These names make them Tailwind classes. */
 @theme {
   --color-*: initial;
   --color-well: var(--well);
@@ -14,10 +15,12 @@
   --color-line: var(--line);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
-  --color-heading: var(--signal);
-  --color-link: var(--action);
+  --color-signal: var(--signal);
+  --color-action: var(--action);
+  --color-coral: var(--coral);
 
-  --font-sans: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-sans: var(--face-mono);
+  --font-mono: var(--face-mono);
 }
 
 html,
@@ -29,9 +32,47 @@ body,
 *,
 *::before,
 *::after {
-  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  transition: color var(--motion), background-color var(--motion), border-color var(--motion);
 }
 
+@layer base {
+  :focus-visible {
+    outline: var(--rule-thick) solid var(--signal);
+    outline-offset: var(--space-2);
+  }
+}
+
+/* The outlined button from DESIGN.md, regular height, in the site's action tone. */
+@layer components {
+  .control {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+    min-height: var(--control-regular);
+    padding-inline: var(--space-12);
+    border: var(--rule-thin) solid color-mix(in srgb, var(--muted) 40%, transparent);
+    border-radius: var(--corner);
+    color: var(--action);
+    font-size: var(--type-14);
+    font-weight: var(--weight-semibold);
+    line-height: var(--lead-control);
+    white-space: nowrap;
+  }
+
+  .control:hover {
+    border-color: var(--action);
+  }
+
+  .control[aria-pressed="true"] {
+    border-color: var(--action);
+    background-color: color-mix(in srgb, var(--action) 10%, transparent);
+  }
+
+  .control:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+}
 
 .directory-tree details:not([open]) > ul {
   display: none;
@@ -82,7 +123,7 @@ body,
   gap: 0.65ch;
   width: fit-content;
   padding-block: 0.3rem;
-  color: var(--color-link);
+  color: var(--action);
   cursor: pointer;
 }
 
@@ -139,6 +180,15 @@ body,
   animation: tree-appear 1ms step-end var(--next-row-delay) backwards;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .directory-tree li::before,
+  .directory-tree li:not(:last-child)::after,
+  .tree-link,
+  .tree-character {
+    animation: none;
+  }
+}
+
 .directory-tree .tree-link {
   padding-inline-start: calc(var(--tree-axis) + var(--tree-arm) + 1ch);
 }
@@ -174,7 +224,7 @@ body,
 
 .project-tree summary::after {
   content: "+" / "";
-  color: var(--color-muted);
+  color: var(--muted);
 }
 
 .project-tree details[open] > summary::after {
@@ -182,7 +232,7 @@ body,
 }
 
 .project-tree summary:hover {
-  color: var(--color-heading);
+  color: var(--signal);
 }
 
 .project-folder:not(:last-of-type) {
@@ -193,11 +243,7 @@ body,
   max-width: 60ch;
   margin-block: 0.5rem;
   font-size: 0.875rem;
-  color: var(--color-muted);
-}
-
-:focus-visible {
-  outline-color: var(--signal);
+  color: var(--muted);
 }
 
 ::selection {
@@ -248,7 +294,7 @@ pre[class*="language-"] {
 pre[class*="language-"] {
   padding: 1em;
   overflow: auto;
-  border-radius: 4px;
+  border-radius: var(--corner);
   background: var(--well);
 }
 

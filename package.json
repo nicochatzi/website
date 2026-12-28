@@ -4,7 +4,7 @@
   "scripts": {
     "dev": "next dev",
     "dev:watch": "nodemon --watch content --ext mdx --exec next dev",
-    "build": "next build",
+    "build": "next build && cp node_modules/@htz/design/css/fonts-licence.txt out/",
     "build:lissa": "zig build-exe wasm/lissa.zig -target wasm32-freestanding -O ReleaseSmall -fno-entry -rdynamic --export-memory -femit-bin=public/apps/lissa.wasm",
     "build:chladni": "zig build-exe wasm/chladni.zig -target wasm32-freestanding -O ReleaseFast -fstrip -fno-entry -rdynamic --export-memory -femit-bin=public/apps/chladni.wasm",
     "build:voices": "zig build-exe wasm/instrument-voices.zig -target wasm32-freestanding -O ReleaseFast -fstrip -fno-entry -rdynamic --export-memory -femit-bin=public/audio/instrument-voices.wasm",
@@ -22,11 +22,12 @@
     "waveform:flock": "sh scripts/flock-waveforms.sh",
     "lint:zig": "zig fmt --check wasm && zig ast-check wasm/instrument-voices.zig && zig ast-check wasm/chladni.zig && zig ast-check wasm/flock.zig && zig ast-check wasm/vein.zig && zig ast-check wasm/lissa.zig && zig ast-check wasm/pond.zig && zig ast-check wasm/moons.zig && zig ast-check wasm/moons-pad.zig && zig ast-check wasm/room.zig",
     "start": "serve out --listen tcp://127.0.0.1:3000 --no-clipboard",
-    "lint": "biome check .",
+    "lint": "biome check . && htz-check",
     "lint:fix": "biome check . --fix",
     "format": "biome format --write"
   },
   "dependencies": {
+    "@htz/design": "github:nicochatzi/design#ce3713c54aa31e3e0316e1e3cff679e051befaad",
     "@sindresorhus/slugify": "4.0.1",
     "clsx": "2.1.1",
     "date-fns": "4.4.0",

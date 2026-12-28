@@ -7,8 +7,6 @@ import { FlockVoice } from "./voice";
 
 type Simulation = Awaited<ReturnType<typeof loadFlock>>;
 type Target = { x: number; y: number };
-const buttonClass =
-  "min-h-9 rounded border border-muted/40 px-3 text-link hover:border-link aria-pressed:border-link disabled:opacity-50";
 const clamp = (value: number, max: number) => Math.max(0, Math.min(max, value));
 
 export function Flock() {
@@ -126,7 +124,7 @@ export function Flock() {
 
   return (
     <div>
-      <div className="overflow-hidden rounded border border-muted/35">
+      <div className="overflow-hidden rounded-(--corner-outer)">
         <button
           type="button"
           aria-label="Guide flock"
@@ -198,25 +196,25 @@ export function Flock() {
               opacity="0.13"
               pointerEvents="none"
             />
-            <path d={paths[0]} className="fill-link/65" />
-            <path d={paths[1]} className="fill-link" />
-            <path d={paths[2]} className="fill-heading" />
+            <path d={paths[0]} className="fill-action/65" />
+            <path d={paths[1]} className="fill-action" />
+            <path d={paths[2]} className="fill-signal" />
             {target && (
               <circle
                 cx={target.x * 400}
                 cy={target.y * 400}
                 r="10"
-                className="fill-none stroke-heading"
+                className="fill-none stroke-signal"
                 strokeDasharray="2 4"
               />
             )}
           </svg>
         </button>
-        <div className="grid grid-cols-2 gap-x-5 gap-y-3 border-t border-muted/25 px-4 py-3 text-xs sm:grid-cols-3 sm:text-sm">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-3 bg-panel px-4 py-3 text-xs sm:grid-cols-3 sm:text-sm">
           <label className="flex flex-col gap-1">
             <span className="flex justify-between text-muted">
               cohesion{" "}
-              <span className="text-link">{Math.round(cohesion * 100)}%</span>
+              <span className="text-action">{Math.round(cohesion * 100)}%</span>
             </span>
             <input
               type="range"
@@ -227,12 +225,12 @@ export function Flock() {
               step="0.01"
               value={cohesion}
               onChange={(e) => setCohesion(e.target.valueAsNumber)}
-              className="h-5 w-full accent-link"
+              className="h-5 w-full accent-action"
             />
           </label>
           <label className="flex flex-col gap-1">
             <span className="flex justify-between text-muted">
-              length <span className="text-link">{grain} ms</span>
+              length <span className="text-action">{grain} ms</span>
             </span>
             <input
               type="range"
@@ -242,12 +240,12 @@ export function Flock() {
               max="320"
               value={grain}
               onChange={(e) => setGrain(e.target.valueAsNumber)}
-              className="h-5 w-full accent-link"
+              className="h-5 w-full accent-action"
             />
           </label>
           <label className="col-span-2 flex flex-col gap-1 sm:col-span-1">
             <span className="flex justify-between text-muted">
-              grains <span className="text-link">{grainsPerSecond}/s</span>
+              grains <span className="text-action">{grainsPerSecond}/s</span>
             </span>
             <input
               type="range"
@@ -258,7 +256,7 @@ export function Flock() {
               step="1"
               value={grainsPerSecond}
               onChange={(e) => setGrainsPerSecond(e.target.valueAsNumber)}
-              className="h-5 w-full accent-link"
+              className="h-5 w-full accent-action"
             />
           </label>
           <div className="col-span-full flex flex-wrap items-center gap-2">
@@ -286,7 +284,7 @@ export function Flock() {
             </label>
             <button
               type="button"
-              className={buttonClass}
+              className="control"
               disabled={!sim}
               onClick={() => {
                 sim?.scatter();
@@ -297,7 +295,7 @@ export function Flock() {
             </button>
             <button
               type="button"
-              className={buttonClass}
+              className="control"
               disabled={!sim}
               onClick={() => {
                 if (running) mute();
@@ -308,7 +306,7 @@ export function Flock() {
             </button>
             <button
               type="button"
-              className={buttonClass}
+              className="control"
               disabled={!sim}
               aria-label="Sound"
               aria-pressed={sound === "on"}
@@ -337,7 +335,7 @@ export function Flock() {
         · CC0
       </p>
       {error && (
-        <p role="alert" className="mt-2 text-sm text-heading">
+        <p role="alert" className="mt-2 text-sm text-coral">
           {error}
         </p>
       )}

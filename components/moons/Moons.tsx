@@ -152,7 +152,7 @@ export function Moons() {
   const SoundIcon = playing ? Volume2 : VolumeX;
   return (
     <div>
-      <div className="overflow-hidden rounded border border-muted/35">
+      <div className="overflow-hidden rounded-(--corner-outer)">
         <div ref={field} className="relative aspect-video bg-well/60">
           <button
             type="button"
@@ -209,12 +209,12 @@ export function Moons() {
             />
           ))}
         </div>
-        <div className="grid grid-cols-2 items-center gap-x-5 gap-y-3 border-t border-muted/25 px-4 py-3 text-xs sm:grid-cols-[repeat(3,minmax(0,1fr))_auto] sm:text-sm">
+        <div className="grid grid-cols-2 items-center gap-x-5 gap-y-3 bg-panel px-4 py-3 text-xs sm:grid-cols-[repeat(3,minmax(0,1fr))_auto] sm:text-sm">
           {(["height", "width"] as const).map((parameter) => (
             <label key={parameter} className="flex min-w-0 flex-col gap-1">
               <span className="flex justify-between text-muted">
                 orbit {parameter}{" "}
-                <span className="text-link">
+                <span className="text-action">
                   {scene[selected]?.[parameter] ?? "–"}
                 </span>
               </span>
@@ -239,14 +239,14 @@ export function Moons() {
                   else engine?.setWidth(selected, event.target.valueAsNumber);
                   draw(0);
                 }}
-                className="h-5 w-full accent-link"
+                className="h-5 w-full accent-action"
               />
             </label>
           ))}
           <label className="flex min-w-0 flex-col gap-1">
             <span className="flex justify-between text-muted">
               orbit {selected + 1} speed{" "}
-              <span className="text-link">{speed}×</span>
+              <span className="text-action">{speed}×</span>
             </span>
             <input
               type="range"
@@ -261,7 +261,7 @@ export function Moons() {
                 engine?.setSpeed(selected, event.target.valueAsNumber);
                 draw(0);
               }}
-              className="h-5 w-full accent-link"
+              className="h-5 w-full accent-action"
             />
           </label>
           <button
@@ -270,7 +270,7 @@ export function Moons() {
             aria-pressed={playing}
             disabled={!engine}
             onClick={toggleSound}
-            className="inline-flex min-h-9 items-center justify-self-start gap-2 rounded border border-muted/40 px-3 text-link hover:border-link aria-pressed:border-link disabled:opacity-50"
+            className="control justify-self-start"
           >
             <SoundIcon aria-hidden="true" size={15} /> sound{" "}
             {playing ? "on" : "off"}
@@ -283,7 +283,7 @@ export function Moons() {
         narrow it. Drag the background to orbit above or below the plane.
       </p>
       {error && (
-        <p role="alert" className="mt-2 text-sm text-heading">
+        <p role="alert" className="mt-2 text-sm text-coral">
           {error}
         </p>
       )}

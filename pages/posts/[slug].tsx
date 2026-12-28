@@ -44,7 +44,7 @@ const FollowPost: React.FC<{
       </p>
       <Link
         href={`/posts/${post.slug}`}
-        className="font-bold text-link hover:text-heading"
+        className="font-bold text-action hover:text-signal"
       >
         {post.title}
       </Link>

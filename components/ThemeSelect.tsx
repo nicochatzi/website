@@ -19,7 +19,7 @@ export const ThemeSelect = () => {
       aria-label={label}
       title={label}
       onClick={() => setTheme(nextTheme)}
-      className="inline-flex size-11 cursor-pointer items-center justify-center gap-0.5 text-sm leading-none text-muted hover:text-link focus-visible:text-link focus-visible:outline-2"
+      className="inline-flex size-11 cursor-pointer items-center justify-center gap-0.5 text-sm leading-none text-muted hover:text-action focus-visible:text-action"
     >
       <span aria-hidden="true">[</span>
       <Icon size={16} aria-hidden="true" />

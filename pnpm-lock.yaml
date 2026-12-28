@@ -179,6 +179,9 @@ importers:
 
   .:
     dependencies:
+      '@htz/design':
+        specifier: github:nicochatzi/design#ce3713c54aa31e3e0316e1e3cff679e051befaad
+        version: https://codeload.github.com/nicochatzi/design/tar.gz/ce3713c54aa31e3e0316e1e3cff679e051befaad
       '@sindresorhus/slugify':
         specifier: 4.0.1
         version: 4.0.1
@@ -347,6 +350,18 @@ packages:
 
   '@emnapi/runtime@1.11.3':
     resolution: {integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==}
+
+  '@fontsource-variable/figtree@5.3.1':
+    resolution: {integrity: sha512-TIXA8zIYPrUg5Vk3dNvKxRcQdUxx8rXs4UWPg6/YCb1C5WhxQjsVc9KUMRAtyjiD1+Q7MZi13/34AbGTJWkiLw==}
+
+  '@fontsource-variable/jetbrains-mono@5.3.1':
+    resolution: {integrity: sha512-vMT6GZLekHGSS+WxmiIcIiA7rStudDPKVMNezDVonS/8cVB12vyF0bhGAHWWBJuTq4c8VYf36/N+eMLhlPsQBg==}
+
+  '@htz/design@https://codeload.github.com/nicochatzi/design/tar.gz/ce3713c54aa31e3e0316e1e3cff679e051befaad':
+    resolution: {gitHosted: true, integrity: sha512-PI4MToZ97Tr6k7FghxnM/Jd3Hj0Dz1V7end5EVjM8BJTeCnn457ddMd2Vx2qXD2F1geSJZ+buNYpTWse6g6lpg==, tarball: https://codeload.github.com/nicochatzi/design/tar.gz/ce3713c54aa31e3e0316e1e3cff679e051befaad}
+    version: 0.1.0
+    engines: {node: '>=22'}
+    hasBin: true
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -1991,6 +2006,15 @@ snapshots:
     dependencies:
       tslib: 2.9.1
     optional: true
+
+  '@fontsource-variable/figtree@5.3.1': {}
+
+  '@fontsource-variable/jetbrains-mono@5.3.1': {}
+
+  '@htz/design@https://codeload.github.com/nicochatzi/design/tar.gz/ce3713c54aa31e3e0316e1e3cff679e051befaad':
+    dependencies:
+      '@fontsource-variable/figtree': 5.3.1
+      '@fontsource-variable/jetbrains-mono': 5.3.1
 
   '@img/colour@1.1.0':
     optional: true

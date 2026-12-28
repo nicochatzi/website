@@ -5,8 +5,6 @@ import { Activity, Volume2, VolumeX } from "react-feather";
 import { InstrumentVoice } from "@/lib/instrumentVoice";
 import { drawPlate, loadPlate, type Plate } from "./plate";
 
-const control =
-  "inline-flex min-h-9 items-center gap-2 rounded border border-muted/40 px-3 text-link hover:border-link aria-pressed:border-link disabled:opacity-50";
 // The plate voice averages about 0.035, which should shake the sand at nearly full strength.
 const shakePerLevel = 24;
 const names = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
@@ -142,7 +140,7 @@ export function Chladni() {
   const name = plate ? noteName(plate.wasm.note(target)) : "–";
   return (
     <div>
-      <div className="overflow-hidden rounded border border-muted/35">
+      <div className="overflow-hidden rounded-(--corner-outer)">
         <div className="flex justify-center bg-well/60">
           <canvas
             ref={canvas}
@@ -161,11 +159,11 @@ export function Chladni() {
             }}
           />
         </div>
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-muted/25 px-4 py-3 text-xs sm:text-sm">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3 bg-panel px-4 py-3 text-xs sm:text-sm">
           <label className="flex min-w-36 flex-1 flex-col gap-1 text-muted">
             <span className="flex justify-between gap-2">
               note{" "}
-              <span className="text-link">
+              <span className="text-action">
                 {name} <span className="text-muted">· {hz || "–"} Hz</span>
               </span>
             </span>
@@ -179,7 +177,7 @@ export function Chladni() {
               aria-label="Plate note"
               aria-valuetext={name}
               onChange={(e) => choose(e.target.valueAsNumber)}
-              className="h-5 w-full accent-link"
+              className="h-5 w-full accent-action"
             />
           </label>
           <div className="flex gap-2">
@@ -187,7 +185,7 @@ export function Chladni() {
               type="button"
               aria-label="Alive mode"
               aria-pressed={alive}
-              className={control}
+              className="control"
               disabled={!plate}
               onClick={() => setAlive((v) => !v)}
             >
@@ -198,7 +196,7 @@ export function Chladni() {
               type="button"
               aria-label="Sound"
               aria-pressed={playing}
-              className={control}
+              className="control"
               disabled={!plate}
               onClick={toggleSound}
             >
@@ -213,7 +211,7 @@ export function Chladni() {
         move between resonances.
       </p>
       {error && (
-        <p role="alert" className="mt-2 text-sm text-heading">
+        <p role="alert" className="mt-2 text-sm text-coral">
           {error}
         </p>
       )}

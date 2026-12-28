@@ -17,7 +17,7 @@ const ExpandingSection: React.FC<ExpandingSectionProps> = ({
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="text-left w-full text-link hover:text-heading"
+        className="text-left w-full text-action hover:text-signal"
       >
         {title}
       </button>

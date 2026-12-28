@@ -71,7 +71,7 @@ export default function AppPage({
       <Instrument />
       <Link
         href="/apps"
-        className="mt-6 inline-block text-link hover:text-heading"
+        className="mt-6 inline-block text-action hover:text-signal"
       >
         ← all apps
       </Link>
