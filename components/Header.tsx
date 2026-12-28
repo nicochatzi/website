@@ -11,7 +11,7 @@ export const Header: React.FC = () => {
         aria-label="Home"
         title="Home"
         aria-current={pathname === "/" ? "page" : undefined}
-        className="inline-flex min-h-11 min-w-11 items-center text-muted hover:text-link aria-[current]:font-bold aria-[current]:text-heading"
+        className="inline-flex min-h-11 min-w-11 items-center text-muted hover:text-action aria-[current]:font-bold aria-[current]:text-signal"
       >
         ~/
       </Link>

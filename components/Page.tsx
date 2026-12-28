@@ -29,7 +29,7 @@ export const Page: React.FC<PageProps> = ({
         <title>{tabTitle}</title>
       </Head>
       <header className="mb-6 sm:mb-10">
-        <h1 className="text-[clamp(2.25rem,calc(1.5rem+4.5vw),3.75rem)] leading-[1.1] font-bold wrap-anywhere text-heading">
+        <h1 className="text-[clamp(2.25rem,calc(1.5rem+4.5vw),3.75rem)] leading-[1.1] font-bold wrap-anywhere text-signal">
           {title}
         </h1>
         {date ? (

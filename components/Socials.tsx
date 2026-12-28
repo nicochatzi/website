@@ -17,7 +17,7 @@ const Socials: React.FC = () => (
             <li key={key}>
               <a
                 href={href}
-                className="grid size-11 place-items-center text-muted hover:text-link"
+                className="grid size-11 place-items-center text-muted hover:text-action"
                 title={key}
               >
                 {SOCIAL_ICONS[key]}

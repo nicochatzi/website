@@ -110,7 +110,7 @@ export function Lissa() {
   const SoundIcon = playing ? Volume2 : VolumeX;
   return (
     <div>
-      <div className="overflow-hidden rounded border border-muted/35">
+      <div className="overflow-hidden rounded-(--corner-outer)">
         <svg
           role="img"
           aria-label={`3D Lissajous curve at a ${settings.ratio.toFixed(2)} ratio, ${settings.depthRatio.toFixed(2)} depth ratio and ${degrees} degrees of phase`}
@@ -136,7 +136,7 @@ export function Lissa() {
                   key={depth}
                   d={d}
                   fill="none"
-                  className="stroke-link"
+                  className="stroke-action"
                   strokeWidth={1.15 + depth * 0.11}
                   opacity={0.42 + depth * 0.052}
                   vectorEffect="non-scaling-stroke"
@@ -146,7 +146,7 @@ export function Lissa() {
               ),
           )}
         </svg>
-        <div className="grid grid-cols-2 gap-x-5 gap-y-3 border-t border-muted/25 px-4 py-3 text-sm sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-3 bg-panel px-4 py-3 text-sm sm:grid-cols-4">
           {(
             [
               [
@@ -173,7 +173,7 @@ export function Lissa() {
             <label key={axis} className="flex flex-col gap-1">
               <span className="flex justify-between gap-1 whitespace-nowrap text-xs text-muted sm:text-sm">
                 {label}
-                <span className="text-link">{value}</span>
+                <span className="text-action">{value}</span>
               </span>
               <input
                 type="range"
@@ -186,7 +186,7 @@ export function Lissa() {
                 onChange={(event) =>
                   steer({ [axis]: event.target.valueAsNumber })
                 }
-                className="h-5 w-full accent-link"
+                className="h-5 w-full accent-action"
               />
             </label>
           ))}
@@ -211,7 +211,7 @@ export function Lissa() {
                   rotate(...delta);
                 }
               }}
-              className="inline-flex min-h-9 items-center gap-2 rounded border border-muted/40 px-2 text-link sm:px-3 hover:border-link aria-pressed:border-link"
+              className="control"
             >
               <RotateCw
                 size={16}
@@ -226,7 +226,7 @@ export function Lissa() {
               aria-pressed={alive}
               disabled={!scope}
               onClick={toggleAlive}
-              className="inline-flex min-h-9 items-center gap-2 rounded border border-muted/40 px-2 text-link sm:px-3 hover:border-link aria-pressed:border-link disabled:opacity-50"
+              className="control"
             >
               <Activity
                 size={16}
@@ -241,7 +241,7 @@ export function Lissa() {
               aria-pressed={playing}
               disabled={!scope}
               onClick={toggleSound}
-              className="inline-flex min-h-9 items-center gap-2 rounded border border-muted/40 px-2 text-link sm:px-3 hover:border-link disabled:opacity-50"
+              className="control"
             >
               <SoundIcon
                 size={16}
@@ -259,7 +259,7 @@ export function Lissa() {
           : "Drag across for ratio, up or down for phase. Select orbit to rotate."}
       </p>
       {error && (
-        <p role="alert" className="mt-2 text-sm text-heading">
+        <p role="alert" className="mt-2 text-sm text-coral">
           {error}
         </p>
       )}

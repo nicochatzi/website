@@ -96,7 +96,7 @@ export function OrbitalScene({
               <circle
                 r={body.radius + 4}
                 fill="none"
-                className="stroke-link/65"
+                className="stroke-action/65"
                 strokeWidth=".9"
               />
             )}
@@ -132,13 +132,9 @@ export function OrbitalScene({
           <rect x="-217" y="-106" width="434" height="212" rx="4" />
         </clipPath>
         <linearGradient id="moons-spill" x1="0" y1="0" x2="0" y2="1">
-          <stop stopColor="var(--color-heading)" stopOpacity=".7" />
-          <stop
-            offset=".55"
-            stopColor="var(--color-heading)"
-            stopOpacity=".28"
-          />
-          <stop offset="1" stopColor="var(--color-heading)" stopOpacity="0" />
+          <stop stopColor="var(--signal)" stopOpacity=".7" />
+          <stop offset=".55" stopColor="var(--signal)" stopOpacity=".28" />
+          <stop offset="1" stopColor="var(--signal)" stopOpacity="0" />
         </linearGradient>
       </defs>
       {belowPlane ? [moons, deck, shafts] : [shafts, deck, moons]}

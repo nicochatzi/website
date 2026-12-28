@@ -5,9 +5,6 @@ import { Volume2, VolumeX } from "react-feather";
 import { drawNetwork, loadNetwork, type Network } from "./network";
 import { VeinVoice } from "./voice";
 
-const control =
-  "inline-flex min-h-9 items-center gap-2 rounded border border-muted/40 px-3 text-link hover:border-link aria-pressed:border-link disabled:opacity-50";
-
 export function Vein() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const drag = useRef<{ pointer: number; food: number } | null>(null);
@@ -65,8 +62,8 @@ export function Vein() {
         ctx,
         network,
         glow.current,
-        style.getPropertyValue("--color-link").trim(),
-        style.getPropertyValue("--color-heading").trim(),
+        style.getPropertyValue("--action").trim(),
+        style.getPropertyValue("--signal").trim(),
       );
     const resize = () => {
       const scale = Math.min(devicePixelRatio, 3);
@@ -166,7 +163,7 @@ export function Vein() {
   const SoundIcon = playing ? Volume2 : VolumeX;
   return (
     <div>
-      <div className="overflow-hidden rounded border border-muted/35">
+      <div className="overflow-hidden rounded-(--corner-outer)">
         <div
           className="relative aspect-[8/5] touch-none select-none bg-well/60"
           onPointerDown={(event) => {
@@ -212,7 +209,7 @@ export function Vein() {
               aria-label={`Food ${id + 1}`}
               aria-pressed={selected === id}
               aria-describedby="vein-guide"
-              className="absolute size-7 -translate-x-1/2 -translate-y-1/2 cursor-grab rounded-full active:cursor-grabbing aria-pressed:outline-1 aria-pressed:outline-dashed aria-pressed:outline-link/50"
+              className="absolute size-7 -translate-x-1/2 -translate-y-1/2 cursor-grab rounded-full active:cursor-grabbing not-focus-visible:aria-pressed:outline-1 not-focus-visible:aria-pressed:outline-dashed not-focus-visible:aria-pressed:outline-action/50"
               style={{ left: `${x / 6.4}%`, top: `${y / 4}%` }}
               onFocus={() => setSelected(id)}
               onKeyDown={(event) => {
@@ -237,10 +234,10 @@ export function Vein() {
             />
           ))}
         </div>
-        <div className="flex flex-wrap items-center gap-2 border-t border-muted/25 px-4 py-3 text-xs sm:text-sm">
+        <div className="flex flex-wrap items-center gap-2 bg-panel px-4 py-3 text-xs sm:text-sm">
           <label className="flex w-full flex-col gap-1 text-muted sm:mr-3 sm:w-44">
             <span className="flex justify-between gap-2">
-              pulse tempo <span className="text-link">{tempo} bpm</span>
+              pulse tempo <span className="text-action">{tempo} bpm</span>
             </span>
             <input
               type="range"
@@ -256,12 +253,12 @@ export function Vein() {
                 network?.wasm.set_tempo(bpm);
                 setTempo(bpm);
               }}
-              className="h-5 w-full accent-link"
+              className="h-5 w-full accent-action"
             />
           </label>
           <button
             type="button"
-            className={control}
+            className="control"
             disabled={!network}
             onClick={() => {
               if (running) mute();
@@ -272,7 +269,7 @@ export function Vein() {
           </button>
           <button
             type="button"
-            className={control}
+            className="control"
             aria-label="Sound"
             aria-pressed={playing}
             disabled={!network}
@@ -284,7 +281,7 @@ export function Vein() {
           {selected !== null && (
             <button
               type="button"
-              className={`${control} ml-auto`}
+              className="control ml-auto"
               onClick={() => remove(selected)}
             >
               remove food
@@ -297,7 +294,7 @@ export function Vein() {
         pulse plays a note when it reaches food.
       </p>
       {error && (
-        <p role="alert" className="mt-2 text-sm text-heading">
+        <p role="alert" className="mt-2 text-sm text-coral">
           {error}
         </p>
       )}

@@ -1,4 +1,10 @@
-Read `DESIGN.md` before changing anything visual. Colours live in `styles/htz.css`.
+The htz design language comes from the `@htz/design` package. Before changing anything visual, use the
+`htz-design` skill if you have it, and read `node_modules/@htz/design/DESIGN.md` either way. Colours and
+scales are variables in its `css/`; `styles/globals.css` makes them Tailwind classes. `pnpm lint` runs
+`htz-check`, which fails on colours written anywhere else.
+
+To change the design itself, open a pull request in https://github.com/nicochatzi/design, then update the
+commit pinned in `package.json`. Do not copy its files here or edit them in `node_modules`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

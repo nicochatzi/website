@@ -40,7 +40,7 @@ const projectComponents = { ...components, ProjectFolder, ProjectEntry };
 const Project: NextPage<MdxProps> = ({ frontMatter, mdx }) => (
   <Page {...frontMatter}>
     <div className="project-tree">
-      <span aria-hidden="true" className="text-xl text-link">
+      <span aria-hidden="true" className="text-xl text-action">
         .
       </span>
       <MDXRemote {...mdx} components={projectComponents} />

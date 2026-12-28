@@ -37,7 +37,7 @@ function TreeRows({ items }: { items: TreeItem[] }) {
             ))}
           </span>
         );
-        const row = "tree-link flex w-fit max-w-full hover:text-heading";
+        const row = "tree-link flex w-fit max-w-full hover:text-signal";
 
         if ("children" in item) {
           return (
@@ -66,7 +66,7 @@ function TreeRows({ items }: { items: TreeItem[] }) {
 
 export function TreeList({ items }: { items: TreeItem[] }) {
   return (
-    <div className="directory-tree text-2xl leading-snug text-link">
+    <div className="directory-tree text-2xl leading-snug text-action">
       <div aria-hidden="true">.</div>
       <TreeRows items={items} />
     </div>
