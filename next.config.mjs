@@ -2,6 +2,8 @@
 const nextConfig = {
   reactStrictMode: true,
   images: { unoptimized: true },
+  // SVG drawings go inline, so they can take the theme's colours.
+  turbopack: { rules: { "*.svg": { type: "text" } } },
 };
 
 if (process.env.NODE_ENV === "development") {

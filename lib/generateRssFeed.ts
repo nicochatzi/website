@@ -12,10 +12,10 @@ function renderFeed(posts: PublishedPosts, updated: Date) {
   const site_url = siteConfig.siteUrl;
   const feedOptions = {
     title: "htz.dev | posts and apps",
-    description: "posts about code and interactive apps",
+    description: siteConfig.siteDescription,
     site_url: site_url,
     feed_url: `${site_url}/rss.xml`,
-    image_url: `${site_url}/images/aud.gif`,
+    image_url: `${site_url}${siteConfig.avatar}`,
     pubDate: updated,
     copyright: `All rights reserved ${updated.getUTCFullYear()}, nico`,
   };

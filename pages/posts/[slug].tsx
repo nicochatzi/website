@@ -69,7 +69,7 @@ const FollowPost: React.FC<{
 const Post: NextPage<PostProps> = ({ frontMatter, mdx, previous, next }) => {
   return (
     <>
-      <Page {...frontMatter}>
+      <Page {...frontMatter} thumbnail={`/social/${frontMatter.slug}.png`}>
         <div className="mb-8 flex flex-wrap justify-end gap-x-3 border-b border-line pb-2">
           <Tags post={frontMatter} />
         </div>

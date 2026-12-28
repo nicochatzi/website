@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
     <channel>
         <title><![CDATA[htz.dev | posts and apps]]></title>
-        <description><![CDATA[posts about code and interactive apps]]></description>
+        <description><![CDATA[Small instruments you can play in the browser.]]></description>
         <link>https://htz.dev</link>
         <image>
-            <url>https://htz.dev/images/aud.gif</url>
+            <url>https://htz.dev/avatar.png</url>
             <title>htz.dev | posts and apps</title>
             <link>https://htz.dev</link>
         </image>
         <generator>RSS for Node</generator>
-        <lastBuildDate>Mon, 28 Dec 2026 13:28:28 GMT</lastBuildDate>
+        <lastBuildDate>Mon, 28 Dec 2026 14:08:34 GMT</lastBuildDate>
         <atom:link href="https://htz.dev/rss.xml" rel="self" type="application/rss+xml"/>
-        <pubDate>Mon, 28 Dec 2026 13:28:28 GMT</pubDate>
+        <pubDate>Mon, 28 Dec 2026 14:08:34 GMT</pubDate>
         <copyright><![CDATA[All rights reserved 2026, nico]]></copyright>
         <item>
             <title><![CDATA[halo]]></title>

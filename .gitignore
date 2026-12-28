@@ -12,6 +12,11 @@
 /.next/
 /out/
 /public/apps/halo/
+/public/social/
+/public/favicon.ico
+/public/favicon.svg
+/public/apple-touch-icon.png
+/public/avatar.png
 /next-env.d.ts
 
 # production

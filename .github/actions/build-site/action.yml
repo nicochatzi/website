@@ -51,5 +51,18 @@ runs:
         done
         test -s out/apps/halo/index.html
         test -s out/apps/halo/assets/worklet-*.js
-        diff -r node_modules/@htz/halo-demo/dist out/apps/halo
+        diff -r -x index.html -x 'favicon.*' -x apple-touch-icon.png node_modules/@htz/halo-demo/dist out/apps/halo
+        # Every preview image a page names must be in the export.
+        grep -rhoE 'content="https://htz.dev/social/[^"]+"' out --include='*.html' | sort -u | cut -d/ -f4- | tr -d '"' > previews
+        test -s previews
+        while read -r image; do test -s "out/$image"; done < previews
+        for icon in favicon.svg favicon.ico apple-touch-icon.png; do
+          cmp "node_modules/@htz/design/identity/export/htz/$icon" "out/$icon"
+          cmp "node_modules/@htz/design/identity/export/halo/$icon" "out/apps/halo/$icon"
+        done
+        grep -Fq 'https://htz.dev/social/halo.png' out/apps/halo/index.html
+        # The name must be the inline drawing.
+        drawing=$(grep -o ' d="[^"]*"' node_modules/@htz/design/identity/svg/lockup.svg | head -1)
+        test -n "$drawing"
+        for page in index about; do grep -Fq "$drawing" "out/$page.html"; done
         node -e "new WebAssembly.Module(require('node:fs').readFileSync(process.argv[1]))" out/apps/halo/assets/halo-*.wasm
