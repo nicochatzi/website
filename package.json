@@ -27,7 +27,7 @@
     "format": "biome format --write"
   },
   "dependencies": {
-    "@htz/design": "github:nicochatzi/design#ce3713c54aa31e3e0316e1e3cff679e051befaad",
+    "@htz/design": "github:nicochatzi/design#576eb1eb9bb62989a4cf22920643e268be6cd6e0",
     "@sindresorhus/slugify": "4.0.1",
     "clsx": "2.1.1",
     "date-fns": "4.4.0",
