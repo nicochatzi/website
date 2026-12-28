@@ -24,15 +24,22 @@ const travel = 1.4;
 const dwell = 1.0;
 const Point = @Vector(2, f32);
 const grains = 6800;
-var figures: [modes.len][grains]Point = undefined;
 var points: [grains]Point = undefined;
-var origins: [grains]Point = undefined;
+var velocities: [grains]Point = undefined;
+var chatter: [grains]Point = undefined;
+const cells = 12;
+var flutter: [cells + 1][cells + 1]f32 = undefined;
 var seed: u32 = 0;
+const Weights = @Vector(modes.len, f32);
 var pitch: f32 = 0;
 var start_pitch: f32 = 0;
+var blend: Weights = undefined;
+var start_blend: Weights = undefined;
 var target: usize = 0;
 var phrase_index: usize = 0;
 var elapsed: f32 = travel;
+var stir: f32 = 0;
+var shake: f32 = 0;
 
 fn random() f32 {
     seed = seed *% 1664525 +% 1013904223;
@@ -43,41 +50,100 @@ fn bounded(p: Point) Point {
     return @max(@as(Point, @splat(0)), @min(@as(Point, @splat(1)), p));
 }
 
-fn settle(mode: Mode, anchor: Point) Point {
-    const m = mode.m * std.math.pi;
-    const n = mode.n * std.math.pi;
-    var p = anchor;
-    for (0..10) |_| {
+const Field = struct { height: f32, pull: Point };
+
+fn only(index: usize) Weights {
+    var weights: [modes.len]f32 = @splat(0);
+    weights[index] = 1;
+    return weights;
+}
+
+/// How far the plate swings at a point, and the step from there to the nearest nodal line.
+fn field(weights: [modes.len]f32, p: Point, ripple: f32) Field {
+    var value: f32 = 0;
+    var gradient: Point = @splat(0);
+    for (modes, weights) |mode, weight| {
+        if (weight < 0.01) continue;
+        const m = mode.m * std.math.pi;
+        const n = mode.n * std.math.pi;
         const mx = m * p[0];
         const my = m * p[1];
         const nx = n * p[0];
         const ny = n * p[1];
-        const value = @cos(mx) * @cos(ny) + mode.balance * @cos(nx) * @cos(my);
+        value += weight * (@cos(mx) * @cos(ny) + mode.balance * @cos(nx) * @cos(my));
         const dx = -m * @sin(mx) * @cos(ny) - mode.balance * n * @sin(nx) * @cos(my);
         const dy = -n * @cos(mx) * @sin(ny) - mode.balance * m * @cos(nx) * @sin(my);
-        const gradient: Point = .{ dx, dy };
-        const step = value / @max(1, dx * dx + dy * dy);
-        const offset = gradient * @as(Point, @splat(step));
-        p = bounded(p - std.math.clamp(offset, @as(Point, @splat(-0.035)), @as(Point, @splat(0.035))));
+        gradient += Point{ dx, dy } * @as(Point, @splat(weight));
     }
-    return p;
+    const slope = @sqrt(@max(1, @reduce(.Add, gradient * gradient)));
+    const step = (ripple - value / slope) / slope;
+    const offset = gradient * @as(Point, @splat(step));
+    return .{
+        .height = @abs(value),
+        .pull = std.math.clamp(offset, @as(Point, @splat(-0.035)), @as(Point, @splat(0.035))),
+    };
+}
+
+// Adjacent grains feel the same slight movement across a ridge.
+fn rippleAt(p: Point) f32 {
+    const pos = p * @as(Point, @splat(cells));
+    const x = @min(cells - 1, @as(usize, @intFromFloat(pos[0])));
+    const y = @min(cells - 1, @as(usize, @intFromFloat(pos[1])));
+    const u = pos[0] - @as(f32, @floatFromInt(x));
+    const v = pos[1] - @as(f32, @floatFromInt(y));
+    const a = std.math.lerp(flutter[y][x], flutter[y][x + 1], u);
+    const b = std.math.lerp(flutter[y + 1][x], flutter[y + 1][x + 1], u);
+    return std.math.lerp(a, b, v);
+}
+
+fn scatter(dt: f32) void {
+    // Let patches of sand flutter together, with faster noise for individual grains.
+    // Scale fresh noise by the variance lost to damping at this frame rate.
+    const slow = @exp(-dt / 0.16);
+    const fast = @exp(-dt / 0.035);
+    for (&flutter) |*row| {
+        for (row) |*f| f.* = slow * f.* + @sqrt(1 - slow * slow) * (random() - 0.5);
+    }
+    const grip = @min(1, shake * 3);
+    const energy = shake * (0.25 + 0.75 * shake) * @exp2((57 - pitch) / 24);
+    for (&points, &velocities, &chatter, 0..) |*p, *v, *noise, i| {
+        const ripple = rippleAt(p.*);
+        const here = field(blend, p.*, ripple * 0.052 * energy);
+        const weight = 0.6 + 0.8 * @mod(@as(f32, @floatFromInt(i)) * 0.618034, 1);
+        noise.* = noise.* * @as(Point, @splat(fast)) +
+            Point{ random() - 0.5, random() - 0.5 } * @as(Point, @splat(@sqrt(1 - fast * fast)));
+        // Static friction leaves the bank a few grains wide when the plate falls quiet.
+        const distance = @sqrt(@reduce(.Add, here.pull * here.pull));
+        const pull = @max(0, 1 - 0.0045 * weight / @max(distance, 0.0001));
+        const loose = (0.24 + 0.55 * @abs(ripple)) / (weight * weight);
+        const agitation = energy * (loose + @min(1.6 * here.height, 0.8));
+        const force = here.pull * @as(Point, @splat(11 * grip * pull)) + noise.* * @as(Point, @splat(agitation));
+        v.* += (force - v.*) * @as(Point, @splat(1 - @exp(-15 * dt / weight)));
+        const next = p.* + v.* * @as(Point, @splat(dt));
+        p.* = bounded(next);
+        v.* = @select(f32, next == p.*, v.*, v.* * @as(Point, @splat(-0.4)));
+    }
 }
 
 export fn init() [*]const Point {
     seed = 317;
-    for (0..grains) |i| {
-        const anchor: Point = .{ random(), random() };
+    for (&points, 0..) |*p, i| {
+        p.* = .{ random(), random() };
+        if (i % 41 == 0) continue;
+        for (0..10) |_| p.* = bounded(p.* + field(only(0), p.*, 0).pull);
         const spread = if (i % 9 == 0) @as(f32, 0.018) else 0.0045;
-        const dust: Point = .{ (random() - random()) * spread, (random() - random()) * spread };
-        for (modes, &figures) |mode, *figure| {
-            figure[i] = if (i % 41 == 0) anchor else bounded(settle(mode, anchor) + dust);
-        }
+        p.* = bounded(p.* + Point{ random() - random(), random() - random() } * @as(Point, @splat(spread)));
     }
+    velocities = @splat(@splat(0));
+    chatter = @splat(@splat(0));
+    flutter = @splat(@splat(0));
+    stir = 0;
+    shake = 0;
     target = 0;
     phrase_index = 0;
     elapsed = travel;
     pitch = modes[0].midi;
-    points = figures[0];
+    blend = only(0);
     return &points;
 }
 
@@ -100,23 +166,27 @@ export fn note(index: usize) u8 {
 export fn select(index: usize) void {
     const next = @min(index, modes.len - 1);
     if (next == target) return;
-    origins = points;
     start_pitch = pitch;
+    start_blend = blend;
     target = next;
     elapsed = 0;
+    stir = 1;
 }
 
-export fn advance(seconds: f32, alive: bool) f32 {
+export fn moving() bool {
+    return shake > 0;
+}
+
+/// `level` is how loud the plate sounds, from 0 to about 1. A new note stirs the sand even in silence.
+export fn advance(seconds: f32, alive: bool, level: f32) f32 {
     const dt = std.math.clamp(seconds, 0, 0.1);
     if (elapsed < travel) {
         elapsed = @min(travel, elapsed + dt);
         const t = 8 * elapsed / travel;
         const mix = (1 - (1 + t) * @exp(-t)) / (1 - 9 * @exp(@as(f32, -8)));
-        for (&points, origins, figures[target]) |*p, from, to| {
-            p.* = from + (to - from) * @as(Point, @splat(mix));
-        }
         const dest: f32 = @floatFromInt(modes[target].midi);
         pitch = start_pitch + mix * (dest - start_pitch);
+        blend = start_blend + (only(target) - start_blend) * @as(Weights, @splat(mix));
     } else if (alive) {
         elapsed += dt;
         if (elapsed >= travel + dwell) {
@@ -125,24 +195,71 @@ export fn advance(seconds: f32, alive: bool) f32 {
             select(phrase[phrase_index]);
         }
     } else elapsed = travel;
+    // Only supply a synthetic ring for silent note changes. Muting must not restart it.
+    if (level > 0) stir = 0;
+    if (elapsed > travel / 2.0) stir *= @exp(-dt / 0.55);
+    // Finish carrying the sand to the selected pattern even if muted halfway through.
+    const glide: f32 = if (elapsed < travel) 0.25 else 0;
+    const drive = @max(glide, stir, @min(level, 1.25));
+    // The plate rings on, so the sand settles after the sound has stopped.
+    shake += (drive - shake) * (1 - @exp(-dt / @as(f32, if (drive > shake) 0.03 else 0.2)));
+    if (shake > 0.004) {
+        if (dt > 0) scatter(dt);
+    } else shake = 0;
     return 440 * @exp2((pitch - 69) / 12);
 }
 
 test "a glide retargets continuously and dwells for a second before the next note" {
     _ = init();
-    const first = advance(0, true);
+    const first = advance(0, true, 0);
     select(4);
-    try std.testing.expectEqual(first, advance(0, false));
-    const intermediate = advance(0.1, false);
+    try std.testing.expectEqual(first, advance(0, false, 0));
+    const intermediate = advance(0.1, false, 0);
     try std.testing.expect(intermediate > first);
     const before = points[173];
     select(2);
-    try std.testing.expectEqual(intermediate, advance(0, false));
+    try std.testing.expectEqual(intermediate, advance(0, false, 0));
     try std.testing.expectEqual(before, points[173]);
-    for (0..15) |_| _ = advance(0.1, false);
-    const held = advance(0, false);
-    for (0..9) |_| try std.testing.expectEqual(held, advance(0.1, true));
+    for (0..15) |_| _ = advance(0.1, false, 0);
+    const held = advance(0, false, 0);
+    for (0..9) |_| try std.testing.expectEqual(held, advance(0.1, true, 0));
     try std.testing.expectEqual(@as(usize, 2), selected());
-    for (0..2) |_| _ = advance(0.1, true);
+    for (0..2) |_| _ = advance(0.1, true, 0);
     try std.testing.expect(selected() != 2);
+}
+
+fn meanHeight() f32 {
+    var sum: f32 = 0;
+    for (points) |p| sum += field(only(target), p, 0).height;
+    return sum / grains;
+}
+
+test "a quiet glide follows the voice and settles on the selected note if muted" {
+    _ = init();
+    select(4);
+    const initial = meanHeight();
+    for (0..15) |_| _ = advance(1.0 / 60.0, false, 0.35);
+    try std.testing.expect(shake <= 0.35);
+    for (0..150) |_| _ = advance(1.0 / 60.0, false, 0);
+    try std.testing.expect(!moving());
+    try std.testing.expect(meanHeight() < initial * 0.2);
+}
+
+test "sand gathers on the new lines, dances with the sound and rests after it" {
+    _ = init();
+    try std.testing.expect(!moving());
+    select(4);
+    const scattered = meanHeight();
+    for (0..90) |_| _ = advance(1.0 / 60.0, false, 0.8);
+    try std.testing.expect(meanHeight() < scattered * 0.4);
+    for (0..300) |_| _ = advance(1.0 / 60.0, false, 0);
+    try std.testing.expect(!moving());
+    const rested = points;
+    _ = advance(0.1, false, 0);
+    try std.testing.expectEqual(rested, points);
+    for (0..6) |_| _ = advance(1.0 / 60.0, false, 0.8);
+    try std.testing.expect(moving() and !std.meta.eql(rested, points));
+    for (0..6) |_| _ = advance(1.0 / 60.0, false, 0);
+    try std.testing.expect(moving());
+    for (points) |p| try std.testing.expect(@reduce(.And, p >= Point{ 0, 0 }) and @reduce(.And, p <= Point{ 1, 1 }));
 }

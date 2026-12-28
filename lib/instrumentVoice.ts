@@ -20,6 +20,8 @@ export type VoiceControls = [number, number, number, number];
 export class InstrumentVoice {
   private output: InstrumentOutput;
   private node?: AudioWorkletNode;
+  private meter: AnalyserNode;
+  private samples: Float32Array<ArrayBuffer>;
   private closed = false;
 
   constructor(
@@ -28,6 +30,8 @@ export class InstrumentVoice {
   ) {
     this.output = new InstrumentOutput(instrument);
     this.output.gain.value = 0;
+    this.meter = this.output.context.createAnalyser();
+    this.samples = new Float32Array(this.meter.fftSize);
   }
 
   async start() {
@@ -48,12 +52,20 @@ export class InstrumentVoice {
       },
     });
     this.node.connect(this.output.input);
+    this.node.connect(this.meter);
     this.output.gain.setTargetAtTime(1, ctx.currentTime, 0.06);
   }
 
   tune(controls: VoiceControls) {
     this.controls = controls;
     this.node?.port.postMessage(controls);
+  }
+
+  /** Loudness of the last 40 or so milliseconds, as a root mean square. */
+  level() {
+    this.meter.getFloatTimeDomainData(this.samples);
+    const power = this.samples.reduce((sum, sample) => sum + sample ** 2, 0);
+    return Math.sqrt(power / this.samples.length);
   }
 
   close() {

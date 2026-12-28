@@ -6,7 +6,8 @@ interface PlateExports extends WebAssembly.Exports {
   select(index: number): void;
   selected(): number;
   note(index: number): number;
-  advance(seconds: number, alive: boolean): number;
+  advance(seconds: number, alive: boolean, level: number): number;
+  moving(): number;
 }
 
 export async function loadPlate(signal: AbortSignal) {

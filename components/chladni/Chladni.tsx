@@ -7,6 +7,8 @@ import { drawPlate, loadPlate, type Plate } from "./plate";
 
 const control =
   "inline-flex min-h-9 items-center gap-2 rounded border border-muted/40 px-3 text-link hover:border-link aria-pressed:border-link disabled:opacity-50";
+// The plate voice averages about 0.035, which should shake the sand at nearly full strength.
+const shakePerLevel = 24;
 const names = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
 
 function noteName(midi: number) {
@@ -65,6 +67,7 @@ export function Chladni() {
     let previous = performance.now();
     let previousHz = 0;
     let frame = 0;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const resize = () => {
       const size = Math.max(
         1,
@@ -77,11 +80,16 @@ export function Chladni() {
     const observer = new ResizeObserver(resize);
     observer.observe(element);
     const tick = (now: number) => {
-      const frequency = plate.wasm.advance((now - previous) / 1000, alive);
+      const level = still ? 0 : (voice.current?.level() ?? 0);
+      const frequency = plate.wasm.advance(
+        (now - previous) / 1000,
+        alive,
+        level * shakePerLevel,
+      );
       previous = now;
       setTarget(plate.wasm.selected());
+      if (plate.wasm.moving()) draw();
       if (frequency !== previousHz) {
-        draw();
         voice.current?.tune([frequency, 0, 0, 0]);
         setHz(Math.round(frequency));
         previousHz = frequency;
@@ -113,7 +121,7 @@ export function Chladni() {
     let player: InstrumentVoice | undefined;
     try {
       player = new InstrumentVoice("chladni", [
-        plate.wasm.advance(0, alive),
+        plate.wasm.advance(0, alive, 0),
         0,
         0,
         0,
