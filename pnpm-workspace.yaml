@@ -9,4 +9,4 @@ saveExact: true
 overrides:
   '@tailwindcss/typography>postcss-selector-parser': 6.1.6
   # Nodemon uses the minimatch API retained in the fixed 11.x release.
-  'nodemon>minimatch': 11.0.9
+  'nodemon>minimatch': 11.0.10
