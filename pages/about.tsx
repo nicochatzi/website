@@ -1,4 +1,5 @@
 import type { GetStaticProps, NextPage } from "next";
+import { Lockup } from "@/components/Lockup";
 import { MDX } from "@/components/MDX";
 import { Page } from "@/components/Page";
 import { Prose } from "@/components/Prose";
@@ -12,6 +13,7 @@ const About: NextPage<MdxProps> = ({ frontMatter, mdx }) => {
       <Prose>
         <MDX mdx={mdx} />
       </Prose>
+      <Lockup className="mt-12 h-8" />
       <Socials />
     </Page>
   );

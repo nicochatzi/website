@@ -1,4 +1,5 @@
 import type { InferGetStaticPropsType } from "next";
+import { Lockup } from "@/components/Lockup";
 import { Page } from "@/components/Page";
 import { TreeList } from "@/components/TreeList";
 import { appLinks } from "@/data/apps";
@@ -18,7 +19,7 @@ export default function Home({
   projects,
 }: InferGetStaticPropsType<typeof getStaticProps>) {
   return (
-    <Page title="htz">
+    <Page title={<Lockup className="h-[0.735em]" />}>
       <TreeList
         items={[
           { text: "apps/", children: appLinks },

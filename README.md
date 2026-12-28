@@ -59,6 +59,15 @@ Open `/apps`, choose `halo.wasm` and check playback, the four knobs and the
 touch surface. Commit `vendor/halo-demo.tgz` and `pnpm-lock.yaml` together.
 The package records the source revision in its version and in `NOTICES.txt`.
 Both dev and production regenerate `public/apps/halo/` from the package.
+`scripts/prepare-public.mjs` does this and adds the icon and link preview tags to its page.
+
+#### Icons and link previews
+
+`scripts/prepare-public.mjs` also copies the htz and halo icons from `@htz/design`
+and makes a 1200 by 630 preview image in `public/social/` for every applet and
+published post, from its title. It runs before `pnpm dev` and `pnpm build`, and Git
+ignores what it makes. A title may only use characters that JetBrains Mono has;
+otherwise the build stops and names the character.
 
 #### Applets
 

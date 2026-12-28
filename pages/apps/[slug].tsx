@@ -50,6 +50,7 @@ export const getStaticProps = (({ params }) => {
 
 export default function AppPage({
   title,
+  description,
   slug,
   moved,
 }: InferGetStaticPropsType<typeof getStaticProps>) {
@@ -68,7 +69,11 @@ export default function AppPage({
   }
   const Instrument = instruments[slug];
   return (
-    <Page title={title}>
+    <Page
+      title={title}
+      metaDescription={description}
+      thumbnail={`/social/${slug}.png`}
+    >
       <Instrument />
       <Link
         href="/apps"

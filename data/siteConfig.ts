@@ -4,8 +4,8 @@ const siteConfig: SiteConfig = {
   avatar: "/avatar.png",
   siteUrl: "https://htz.dev",
   siteName: "htz",
-  siteDescription: "",
-  siteThumbnail: "/og-image.png",
+  siteDescription: "Small instruments you can play in the browser.",
+  siteThumbnail: "/social/htz.png",
   social: {
     github: "https://github.com/nicochatzi",
     linkedin: "https://www.linkedin.com/in/nicolas-chatzigianis/",

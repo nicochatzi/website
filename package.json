@@ -2,10 +2,10 @@
   "name": "htz.dev",
   "private": true,
   "scripts": {
-    "dev": "pnpm build:halo && next dev",
+    "dev": "pnpm prepare:public && next dev",
     "dev:watch": "nodemon --watch content --ext mdx --exec pnpm dev",
-    "build": "pnpm build:halo && next build && cp node_modules/@htz/design/css/fonts-licence.txt out/",
-    "build:halo": "rm -rf public/apps/halo && cp -R node_modules/@htz/halo-demo/dist public/apps/halo",
+    "build": "pnpm prepare:public && next build && cp node_modules/@htz/design/css/fonts-licence.txt out/",
+    "prepare:public": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/prepare-public.mjs",
     "build:lissa": "zig build-exe wasm/lissa.zig -target wasm32-freestanding -O ReleaseSmall -fno-entry -rdynamic --export-memory -femit-bin=public/apps/lissa.wasm",
     "build:chladni": "zig build-exe wasm/chladni.zig -target wasm32-freestanding -O ReleaseFast -fstrip -fno-entry -rdynamic --export-memory -femit-bin=public/apps/chladni.wasm",
     "build:voices": "zig build-exe wasm/instrument-voices.zig -target wasm32-freestanding -O ReleaseFast -fstrip -fno-entry -rdynamic --export-memory -femit-bin=public/audio/instrument-voices.wasm",
@@ -28,7 +28,7 @@
     "format": "biome format --write"
   },
   "dependencies": {
-    "@htz/design": "github:nicochatzi/design#576eb1eb9bb62989a4cf22920643e268be6cd6e0",
+    "@htz/design": "github:nicochatzi/design#3e6beaab786f1a95bb8738933170ed0a2f228c60",
     "@htz/halo-demo": "file:vendor/halo-demo.tgz",
     "@sindresorhus/slugify": "4.0.1",
     "clsx": "2.1.1",
@@ -49,11 +49,13 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.8",
+    "@resvg/resvg-js": "2.6.2",
     "@tailwindcss/postcss": "4.3.5",
     "@tailwindcss/typography": "0.5.20",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/rss": "0.0.32",
+    "fontkit": "3.1.1",
     "nodemon": "3.1.14",
     "postcss": "8.5.33",
     "serve": "14.2.8",
