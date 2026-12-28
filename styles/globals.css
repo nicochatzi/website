@@ -1,46 +1,23 @@
 @import "tailwindcss";
+@import "./htz.css";
 @plugin "@tailwindcss/typography";
 
 @variant dark (&:is(.dark *));
 
+/* Colours come from htz.css. These names make them Tailwind classes. */
 @theme {
-  --color-link: #68499f;
-  --color-heading: #9a4768;
-  --color-muted: #51545b;
-  --color-purple: #a280e5;
-  --color-purple-pale: #947fb8;
-  --color-blue: #7e9cd8;
-  --color-blue-light: #7eb4c9;
-  --color-red: #ff5d62;
-  --color-red-pale: #d27e9a;
-  --color-yellow: #e6c384;
-  --color-orange: #de935f;
-  --color-orange-pale: #cda46c;
-  --color-cyan: #7eb4c9;
-  --color-teal: #66ffdd;
-  --color-teal-deep: #40a592;
-  --color-green: #5faf94;
-  --color-offwhite: #dcd7ba;
-  --color-gray-50: #f3f4f6;
-  --color-gray-100: #ece7ea;
-  --color-gray-200: #dcd7ba;
-  --color-gray-300: #9ca3af;
-  --color-gray-400: #657b83;
-  --color-gray-500: #666666;
-  --color-gray-600: #54546d;
-  --color-gray-700: #404040;
-  --color-gray-800: #3d3d3d;
-  --color-gray-900: #282c34;
-  --color-gray-925: #181819;
-  --color-gray-950: #0a0a0f;
-  
-  --font-sans: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-}
+  --color-*: initial;
+  --color-well: var(--well);
+  --color-ground: var(--ground);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-heading: var(--signal);
+  --color-link: var(--action);
 
-.dark {
-  --color-link: var(--color-teal-deep);
-  --color-heading: var(--color-yellow);
-  --color-muted: var(--color-gray-300);
+  --font-sans: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 html,
@@ -81,10 +58,14 @@ body,
   to { opacity: 1; }
 }
 
+.directory-tree,
+.project-tree {
+  --tree-line: color-mix(in srgb, var(--muted) 65%, transparent);
+}
+
 /* A branch continues through its contents only when a sibling follows. */
 .project-tree {
   --tree-axis: 0.35rem;
-  --tree-line: color-mix(in srgb, var(--color-muted) 65%, transparent);
 }
 
 .project-tree details:not(:last-of-type) {
@@ -143,7 +124,7 @@ body,
   position: absolute;
   pointer-events: none;
   inset-inline-start: var(--tree-axis);
-  color: var(--color-link);
+  color: var(--tree-line);
 }
 
 .directory-tree li::before {
@@ -215,8 +196,12 @@ body,
   color: var(--color-muted);
 }
 
+:focus-visible {
+  outline-color: var(--signal);
+}
+
 ::selection {
-  background-color: color-mix(in srgb, var(--color-teal-deep) 35%, transparent);
+  background-color: color-mix(in srgb, var(--action) 35%, transparent);
 }
 
 ::-webkit-scrollbar {
@@ -229,165 +214,82 @@ body,
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-gray-600);
+  background: var(--line);
   border-radius: 0;
 }
 
-.dark ::-webkit-scrollbar-thumb {
-  background: var(--color-gray-700);
+.prose {
+  --tw-prose-body: var(--ink);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-lead: var(--muted);
+  --tw-prose-links: var(--action);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-bullets: var(--muted);
+  --tw-prose-hr: var(--line);
+  --tw-prose-quotes: var(--ink);
+  --tw-prose-quote-borders: var(--line);
+  --tw-prose-captions: var(--muted);
+  --tw-prose-code: var(--ink);
+  --tw-prose-pre-code: var(--ink);
+  --tw-prose-pre-bg: var(--well);
+  --tw-prose-th-borders: var(--line);
+  --tw-prose-td-borders: var(--line);
 }
-
-/**
- * Code block styles
- * MIT License
- * Copyright (c) 2018 Sarah Drasner
- * Sarah Drasner's[@sdras] Night Owl
- * Ported by Sara vieria [@SaraVieira]
- * Added by Souvik Mandal [@SimpleIndian]
- */
 
 code[class*="language-"],
 pre[class*="language-"] {
-  color: #d6deeb;
-  font-family: var(--font-jetbrains);
-  text-align: left;
-  white-space: pre;
-  word-spacing: normal;
-  word-break: normal;
-  word-wrap: normal;
+  color: var(--ink);
   line-height: 1.5;
-
-  -moz-tab-size: 4;
-  -o-tab-size: 4;
   tab-size: 4;
-
-  -webkit-hyphens: none;
-  -moz-hyphens: none;
-  -ms-hyphens: none;
   hyphens: none;
 }
 
-pre[class*="language-"]::-moz-selection,
-pre[class*="language-"] ::-moz-selection,
-code[class*="language-"]::-moz-selection,
-code[class*="language-"] ::-moz-selection {
-  text-shadow: none;
-  background: rgba(29, 59, 83, 0.99);
-}
-
-pre[class*="language-"]::selection,
-pre[class*="language-"] ::selection,
-code[class*="language-"]::selection,
-code[class*="language-"] ::selection {
-  text-shadow: none;
-  background: rgba(29, 59, 83, 0.99);
-}
-
-@media print {
-
-  code[class*="language-"],
-  pre[class*="language-"] {
-    text-shadow: none;
-  }
-}
-
-/* Code blocks */
 pre[class*="language-"] {
   padding: 1em;
   overflow: auto;
+  border-radius: 4px;
+  background: var(--well);
 }
 
-:not(pre)>code[class*="language-"],
-pre[class*="language-"] {
-  @apply text-gray-50 border bg-gray-900 border-gray-700;
-}
-
-:not(pre)>code[class*="language-"] {
-  padding: 0.1em;
-  border-radius: 0.3em;
-  white-space: normal;
-}
-
-.token.comment,
-.token.prolog,
-.token.cdata {
-  color: var(--color-gray-300);
+.token:is(.comment, .prolog, .cdata) {
+  color: var(--muted);
   font-style: italic;
 }
 
-.token.punctuation {
-  color: var(--color-cyan);
+.token:is(.punctuation, .operator) {
+  color: var(--muted);
 }
 
-.namespace {
-  color: rgb(178, 204, 214);
+.token:is(.keyword, .tag, .atrule, .important) {
+  color: var(--violet);
+}
+
+.token:is(.function, .symbol, .property, .selector) {
+  color: var(--blue);
+}
+
+.token:is(.string, .url, .entity, .attr-value, .inserted) {
+  color: var(--moss);
+}
+
+.token:is(.number, .boolean, .constant) {
+  color: var(--rose);
+}
+
+.token:is(.class-name, .builtin, .attr-name, .doctype) {
+  color: var(--sky);
+}
+
+.token.regex {
+  color: var(--clay);
 }
 
 .token.deleted {
-  color: var(--color-red);
-  font-style: italic;
+  color: var(--coral);
 }
 
-.token.symbol,
-.token.property {
-  color: var(--color-blue);
-}
-
-.token.tag,
-.token.operator,
-.token.keyword {
-  color: var(--color-purple);
-}
-
-.token.boolean {
-  color: var(--color-red-pale);
-}
-
-.token.number {
-  color: var(--color-red-pale);
-}
-
-.token.constant,
-.token.function,
-.token.builtin,
-.token.char {
-  color: var(--color-blue-light);
-}
-
-.token.selector,
-.token.doctype {
-  color: rgb(199, 146, 234);
-  font-style: italic;
-}
-
-.token.attr-name,
-.token.inserted {
-  color: rgb(173, 219, 103);
-  font-style: italic;
-}
-
-.token.string,
-.token.url,
-.token.entity,
-.language-css .token.string,
-.style .token.string {
-  color: rgb(173, 219, 103);
-}
-
-.token.class-name,
-.token.atrule,
-.token.attr-value {
-  color: rgb(255, 203, 139);
-}
-
-.token.regex,
-.token.important,
-.token.variable {
-  color: var(--color-gray-50);
-}
-
-.token.important,
-.token.bold {
+.token:is(.important, .bold) {
   font-weight: bold;
 }
 

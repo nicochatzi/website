@@ -11,7 +11,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
       {process.env.NODE_ENV === "production" && (
         <Script src="https://plausible.io/js/script.js" data-domain="htz.dev" />
       )}
-      <ThemeProvider defaultTheme="system" attribute="class">
+      <ThemeProvider defaultTheme="dark" attribute="class">
         <div
           className={`${jetbrains.variable} font-sans flex flex-col max-w-3xl mx-auto min-h-full px-4`}
         >

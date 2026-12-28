@@ -132,7 +132,7 @@ export function Flock() {
           aria-label="Guide flock"
           aria-describedby="flock-guide flock-mapping"
           disabled={!sim}
-          className="block w-full touch-none cursor-crosshair bg-white/40 focus-visible:outline-offset-[-3px] dark:bg-black/15"
+          className="block w-full touch-none cursor-crosshair bg-well/60 focus-visible:outline-offset-[-3px]"
           onPointerDown={(event) => {
             if (event.button !== 0 || !event.isPrimary) return;
             event.currentTarget.setPointerCapture(event.pointerId);

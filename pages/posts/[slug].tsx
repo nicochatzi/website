@@ -70,20 +70,14 @@ const Post: NextPage<PostProps> = ({ frontMatter, mdx, previous, next }) => {
   return (
     <>
       <Page {...frontMatter}>
-        <div className="mb-8 flex flex-wrap justify-end gap-x-3 border-b border-gray-300/50 pb-2 dark:border-gray-700">
+        <div className="mb-8 flex flex-wrap justify-end gap-x-3 border-b border-line pb-2">
           <Tags post={frontMatter} />
         </div>
         <Prose>
           <MDX mdx={mdx} />
         </Prose>
         {previous || next ? (
-          <nav
-            className={cx(
-              "mt-8 pt-8 grid grid-cols-2 gap-8 border-t",
-              "border-gray-200",
-              "dark:border-gray-700",
-            )}
-          >
+          <nav className="mt-8 pt-8 grid grid-cols-2 gap-8 border-t border-line">
             {previous ? (
               <FollowPost post={previous} direction={"left"} />
             ) : null}

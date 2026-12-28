@@ -6,7 +6,6 @@ import Document, {
   NextScript,
 } from "next/document";
 import { jetbrains } from "@/lib/fonts";
-import { cx } from "@/lib/utils";
 
 export default class MyDocument extends Document {
   static async getInitialProps(ctx: DocumentContext) {
@@ -34,7 +33,7 @@ export default class MyDocument extends Document {
         "
           />
         </Head>
-        <body className={cx("bg-gray-50", "dark:bg-gray-925")}>
+        <body className="bg-ground text-ink">
           <Main />
           <NextScript />
         </body>

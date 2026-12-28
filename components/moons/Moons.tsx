@@ -153,10 +153,7 @@ export function Moons() {
   return (
     <div>
       <div className="overflow-hidden rounded border border-muted/35">
-        <div
-          ref={field}
-          className="relative aspect-video bg-white/40 dark:bg-black/15"
-        >
+        <div ref={field} className="relative aspect-video bg-well/60">
           <button
             type="button"
             aria-label="Rotate view"

@@ -1,6 +1,5 @@
 import { GitHub, Linkedin } from "react-feather";
 import siteConfig from "@/data/siteConfig";
-import { cx } from "@/lib/utils";
 
 const iconProps = { className: "w-4 h-4" };
 
@@ -18,12 +17,7 @@ const Socials: React.FC = () => (
             <li key={key}>
               <a
                 href={href}
-                style={{ boxShadow: "0 10px 20px rgba(0, 0, 0, 0.1)" }}
-                className={cx(
-                  "w-8 h-8 grid place-items-center rounded-md",
-                  "bg-gray-200 text-gray-900 hover:bg-gray-800 hover:text-gray-100",
-                  "dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-200 dark:hover:text-gray-950",
-                )}
+                className="grid size-11 place-items-center text-muted hover:text-link"
                 title={key}
               >
                 {SOCIAL_ICONS[key]}

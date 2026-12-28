@@ -115,7 +115,7 @@ export function Lissa() {
           role="img"
           aria-label={`3D Lissajous curve at a ${settings.ratio.toFixed(2)} ratio, ${settings.depthRatio.toFixed(2)} depth ratio and ${degrees} degrees of phase`}
           viewBox="0 0 560 400"
-          className={`block w-full touch-none select-none bg-white/40 dark:bg-black/15 ${orbit ? "cursor-grab active:cursor-grabbing" : "cursor-crosshair"}`}
+          className={`block w-full touch-none select-none bg-well/60 ${orbit ? "cursor-grab active:cursor-grabbing" : "cursor-crosshair"}`}
           onPointerDown={(event) => {
             if (!event.isPrimary || event.button !== 0) return;
             event.currentTarget.setPointerCapture(event.pointerId);

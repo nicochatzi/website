@@ -168,10 +168,7 @@ export function Pond() {
   return (
     <div>
       <div className="overflow-hidden rounded border border-muted/35">
-        <div
-          ref={field}
-          className="relative aspect-[8/5] bg-white/40 dark:bg-black/15"
-        >
+        <div ref={field} className="relative aspect-[8/5] bg-well/60">
           <button
             type="button"
             disabled={!ready}
@@ -266,7 +263,7 @@ export function Pond() {
             >
               <span
                 aria-hidden="true"
-                className="grid size-3.5 place-items-center rounded-full border border-current bg-gray-50 dark:bg-gray-925"
+                className="grid size-3.5 place-items-center rounded-full border border-current bg-ground"
               >
                 <span className="size-1 rounded-full bg-current" />
               </span>

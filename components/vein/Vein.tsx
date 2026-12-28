@@ -59,9 +59,15 @@ export function Vein() {
     const ctx = element?.getContext("2d");
     if (!element || !ctx || !network || !resolvedTheme) return;
     const style = getComputedStyle(element);
-    const ink = style.getPropertyValue("--color-link").trim();
-    const light = style.getPropertyValue("--color-heading").trim();
-    const draw = () => drawNetwork(ctx, network, glow.current, ink, light);
+    // Read on every draw: a theme change reaches this effect before the page.
+    const draw = () =>
+      drawNetwork(
+        ctx,
+        network,
+        glow.current,
+        style.getPropertyValue("--color-link").trim(),
+        style.getPropertyValue("--color-heading").trim(),
+      );
     const resize = () => {
       const scale = Math.min(devicePixelRatio, 3);
       element.width = Math.max(1, Math.round(element.clientWidth * scale));
@@ -162,7 +168,7 @@ export function Vein() {
     <div>
       <div className="overflow-hidden rounded border border-muted/35">
         <div
-          className="relative aspect-[8/5] touch-none select-none bg-white/40 dark:bg-black/15"
+          className="relative aspect-[8/5] touch-none select-none bg-well/60"
           onPointerDown={(event) => {
             if (!event.isPrimary || event.button !== 0) return;
             const food = (event.target as Element).closest<HTMLElement>(
@@ -206,7 +212,7 @@ export function Vein() {
               aria-label={`Food ${id + 1}`}
               aria-pressed={selected === id}
               aria-describedby="vein-guide"
-              className="absolute size-7 -translate-x-1/2 -translate-y-1/2 cursor-grab rounded-full active:cursor-grabbing aria-pressed:outline-1 aria-pressed:outline-dashed aria-pressed:outline-link/50 focus-visible:outline-link"
+              className="absolute size-7 -translate-x-1/2 -translate-y-1/2 cursor-grab rounded-full active:cursor-grabbing aria-pressed:outline-1 aria-pressed:outline-dashed aria-pressed:outline-link/50"
               style={{ left: `${x / 6.4}%`, top: `${y / 4}%` }}
               onFocus={() => setSelected(id)}
               onKeyDown={(event) => {

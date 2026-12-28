@@ -57,8 +57,11 @@ export function Chladni() {
   useEffect(() => {
     const element = canvas.current;
     const ctx = element?.getContext("2d");
-    if (!element || !ctx || !plate) return;
-    const ink = resolvedTheme === "dark" ? "#e5cf9e" : "#73583d";
+    if (!element || !ctx || !plate || !resolvedTheme) return;
+    const style = getComputedStyle(element);
+    // Read on every draw: a theme change reaches this effect before the page.
+    const draw = () =>
+      drawPlate(ctx, plate.grains, style.getPropertyValue("--sand").trim());
     let previous = performance.now();
     let previousHz = 0;
     let frame = 0;
@@ -68,7 +71,7 @@ export function Chladni() {
         Math.round(element.clientWidth * Math.min(devicePixelRatio, 3)),
       );
       element.width = element.height = size;
-      drawPlate(ctx, plate.grains, ink);
+      draw();
     };
     resize();
     const observer = new ResizeObserver(resize);
@@ -78,7 +81,7 @@ export function Chladni() {
       previous = now;
       setTarget(plate.wasm.selected());
       if (frequency !== previousHz) {
-        drawPlate(ctx, plate.grains, ink);
+        draw();
         voice.current?.tune([frequency, 0, 0, 0]);
         setHz(Math.round(frequency));
         previousHz = frequency;
@@ -132,7 +135,7 @@ export function Chladni() {
   return (
     <div>
       <div className="overflow-hidden rounded border border-muted/35">
-        <div className="flex justify-center bg-white/40 dark:bg-black/15">
+        <div className="flex justify-center bg-well/60">
           <canvas
             ref={canvas}
             width="448"

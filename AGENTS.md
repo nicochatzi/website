@@ -1,3 +1,5 @@
+Read `DESIGN.md` before changing anything visual. Colours live in `styles/htz.css`.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

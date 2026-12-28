@@ -102,13 +102,13 @@ export function OrbitalScene({
             )}
             <circle
               r={body.radius}
-              className="fill-gray-900 stroke-muted/45"
+              className="fill-ink stroke-muted/45 dark:fill-raised"
               strokeWidth="1"
             />
             <path
               d="M0 -1 A1 1 0 0 1 0 1 A.88 1 0 0 0 0 -1Z"
               transform={`rotate(${sunAngle}) scale(${body.radius})`}
-              className="fill-offwhite/85"
+              className="fill-well dark:fill-ink/85"
             />
           </g>
         ))}

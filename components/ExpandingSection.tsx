@@ -17,14 +17,14 @@ const ExpandingSection: React.FC<ExpandingSectionProps> = ({
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="text-left w-full text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-gray-100"
+        className="text-left w-full text-link hover:text-heading"
       >
         {title}
       </button>
       <div
         className={`absolute right-0 top-0 w-72 transition-all overflow-hidden ${isOpen ? "max-h-screen" : "max-h-0"}`}
       >
-        <div className="border-l border-gray-300 p-4 bg-white dark:bg-gray-800 shadow-lg">
+        <div className="border-l border-line bg-panel p-4">
           {isOpen && children}
         </div>
       </div>
