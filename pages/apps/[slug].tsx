@@ -14,7 +14,7 @@ import { Pond } from "@/components/pond/Pond";
 import { Vein } from "@/components/vein/Vein";
 import { applets } from "@/data/apps";
 
-const instruments = {
+const appletComponents = {
   lissa: Lissa,
   flock: Flock,
   vein: Vein,
@@ -67,7 +67,7 @@ export default function AppPage({
       </>
     );
   }
-  const Instrument = instruments[slug];
+  const Instrument = appletComponents[slug];
   return (
     <Page
       title={title}

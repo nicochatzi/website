@@ -16,7 +16,7 @@ Say the next one is called `coral`. Here's how I'd get it running.
 3. Add an entry to `applets` in [data/apps.ts](data/apps.ts) with the slug, title, a line
    about what you can do, and a `publishedAt` date in UTC. The trees and RSS
    feed pick it up from there. Keep that date when the app changes. Import
-   `Coral` in `pages/apps/[slug].tsx` and add `coral: Coral` to `instruments`.
+   `Coral` in `pages/apps/[slug].tsx` and add `coral: Coral` to `appletComponents`.
 4. For sound, add `coral` to `trimDb` in [instrumentOutput.ts](lib/instrumentOutput.ts).
    Use `new InstrumentOutput("coral")` in the voice and connect it the way
    [vein does](components/vein/voice.ts). That gives it the same reverb,

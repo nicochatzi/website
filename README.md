@@ -35,14 +35,16 @@ the final squash or merge message.
 
 ### Instruments
 
-To make another instrument, start with [adding a little app](adding-an-app.md).
+The home page and `/apps` group standalone instruments under `instruments/`
+and smaller experiments under `applets/`. To make an applet, start with
+[adding a little app](adding-an-app.md).
 
 #### halo
 
 [halo](https://htz.dev/apps/halo/) is a full-screen instrument. The
 `apps/halo-demo` workspace in the software repository owns the UI, score and
-audio engine. It starts audio on Play and handles its own mix. The site lists
-it alongside the applets and serves its static package at `/apps/halo/`.
+audio engine. It starts audio on Play and handles its own mix. The site
+serves its static package at `/apps/halo/`.
 
 A normal site build uses the package pinned in `pnpm-lock.yaml`. To release a
 new version, start with a clean software checkout with dependencies installed
@@ -55,7 +57,7 @@ pnpm build
 pnpm start
 ```
 
-Open `/apps`, choose `halo.wasm` and check playback, the four knobs and the
+Open `/apps`, choose `halo` under `instruments/` and check playback, the four knobs and the
 touch surface. Commit `vendor/halo-demo.tgz` and `pnpm-lock.yaml` together.
 The package records the source revision in its version and in `NOTICES.txt`.
 Both dev and production regenerate `public/apps/halo/` from the package.

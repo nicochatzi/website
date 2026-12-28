@@ -1,9 +1,9 @@
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 export type TreeItem =
-  | { text: string; url: string }
-  | { text: string; children: TreeItem[] };
+  | { text: string; url: string; icon?: ReactNode }
+  | { text: string; children: TreeItem[]; open?: boolean };
 
 const CHARACTER_MS = 14;
 const ROW_PAUSE_MS = 24;
@@ -42,7 +42,7 @@ function TreeRows({ items }: { items: TreeItem[] }) {
         if ("children" in item) {
           return (
             <li key={item.text} style={style}>
-              <details>
+              <details open={item.open}>
                 <summary className={row} aria-label={item.text}>
                   {label}
                 </summary>
@@ -57,6 +57,7 @@ function TreeRows({ items }: { items: TreeItem[] }) {
         return (
           <li key={item.url} style={style}>
             <Leaf href={item.url} className={row} aria-label={item.text}>
+              {item.icon}
               {label}
             </Leaf>
           </li>

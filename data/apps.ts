@@ -43,9 +43,8 @@ export const applets = [
   },
 ] as const;
 
-// Standalone apps share the directory and RSS feed, but have their own HTML.
-export const apps = [
-  ...applets.map((app) => ({ ...app, url: `/apps/${app.slug}` })),
+// Standalone instruments have their own HTML.
+export const instruments = [
   {
     slug: "halo",
     title: "halo",
@@ -56,7 +55,9 @@ export const apps = [
   },
 ];
 
-export const appLinks = apps.map(({ slug, url }) => ({
-  url,
-  text: `${slug}.wasm`,
+export const appletPages = applets.map((app) => ({
+  ...app,
+  url: `/apps/${app.slug}`,
 }));
+
+export const apps = [...appletPages, ...instruments];
