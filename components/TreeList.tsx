@@ -51,7 +51,9 @@ function TreeRows({ items }: { items: TreeItem[] }) {
             </li>
           );
         }
-        const Leaf = item.url.includes("#") ? "a" : Link;
+        // Directory indexes are standalone documents outside the Next router.
+        const Leaf =
+          item.url.includes("#") || item.url.endsWith("/") ? "a" : Link;
         return (
           <li key={item.url} style={style}>
             <Leaf href={item.url} className={row} aria-label={item.text}>

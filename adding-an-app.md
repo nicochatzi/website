@@ -13,7 +13,7 @@ Say the next one is called `coral`. Here's how I'd get it running.
    replacing `vein` with `coral` in the names and paths. Add the new Zig file
    to `lint:zig`. Run `pnpm build:coral` with Zig 0.17.1. Run it again after
    a Zig edit so the browser picks up the new binary.
-3. Add an entry to [data/apps.ts](data/apps.ts) with the slug, title, a line
+3. Add an entry to `applets` in [data/apps.ts](data/apps.ts) with the slug, title, a line
    about what you can do, and a `publishedAt` date in UTC. The trees and RSS
    feed pick it up from there. Keep that date when the app changes. Import
    `Coral` in `pages/apps/[slug].tsx` and add `coral: Coral` to `instruments`.

@@ -37,6 +37,31 @@ the final squash or merge message.
 
 To make another instrument, start with [adding a little app](adding-an-app.md).
 
+#### halo
+
+[halo](https://htz.dev/apps/halo/) is a full-screen instrument. The
+`apps/halo-demo` workspace in the software repository owns the UI, score and
+audio engine. It starts audio on Play and handles its own mix. The site lists
+it alongside the applets and serves its static package at `/apps/halo/`.
+
+A normal site build uses the package pinned in `pnpm-lock.yaml`. To release a
+new version, start with a clean software checkout with dependencies installed
+and the Halo toolchain set up (`just halo-setup`). From the website root run
+
+```sh
+sh scripts/pack-halo.sh /path/to/software
+pnpm update @htz/halo-demo
+pnpm build
+pnpm start
+```
+
+Open `/apps`, choose `halo.wasm` and check playback, the four knobs and the
+touch surface. Commit `vendor/halo-demo.tgz` and `pnpm-lock.yaml` together.
+The package records the source revision in its version and in `NOTICES.txt`.
+Both dev and production regenerate `public/apps/halo/` from the package.
+
+#### Applets
+
 After editing `wasm/lissa.zig`, run `pnpm build:lissa` with Zig 0.17.1
 to refresh the module in `public/apps/`. The site build uses that compiled module.
 

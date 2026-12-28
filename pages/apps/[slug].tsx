@@ -12,7 +12,7 @@ import { Moons } from "@/components/moons/Moons";
 import { Page } from "@/components/Page";
 import { Pond } from "@/components/pond/Pond";
 import { Vein } from "@/components/vein/Vein";
-import { apps } from "@/data/apps";
+import { applets } from "@/data/apps";
 
 const instruments = {
   lissa: Lissa,
@@ -23,7 +23,7 @@ const instruments = {
   chladni: Chladni,
 };
 
-type App = (typeof apps)[number];
+type App = (typeof applets)[number];
 const previousNames: Record<string, App["slug"]> = {
   dune: "chladni",
   eclipse: "moons",
@@ -32,16 +32,17 @@ const previousNames: Record<string, App["slug"]> = {
 };
 
 export const getStaticPaths: GetStaticPaths = () => ({
-  paths: [...apps.map(({ slug }) => slug), ...Object.keys(previousNames)].map(
-    (slug) => ({ params: { slug } }),
-  ),
+  paths: [
+    ...applets.map(({ slug }) => slug),
+    ...Object.keys(previousNames),
+  ].map((slug) => ({ params: { slug } })),
   fallback: false,
 });
 
 export const getStaticProps = (({ params }) => {
   const requested = String(params?.slug);
   const slug = previousNames[requested] ?? requested;
-  const app = apps.find((app) => app.slug === slug);
+  const app = applets.find((app) => app.slug === slug);
   return app
     ? { props: { ...app, moved: requested !== slug } }
     : { notFound: true };

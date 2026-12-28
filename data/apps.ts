@@ -1,4 +1,4 @@
-export const apps = [
+export const applets = [
   {
     slug: "lissa",
     title: "lissa",
@@ -43,7 +43,20 @@ export const apps = [
   },
 ] as const;
 
-export const appLinks = apps.map(({ slug }) => ({
-  url: `/apps/${slug}`,
+// Standalone apps share the directory and RSS feed, but have their own HTML.
+export const apps = [
+  ...applets.map((app) => ({ ...app, url: `/apps/${app.slug}` })),
+  {
+    slug: "halo",
+    title: "halo",
+    description:
+      "Play along with shifting chords, bass and plucked notes on a folding surface.",
+    publishedAt: "2026-12-28T13:30:00Z",
+    url: "/apps/halo/",
+  },
+];
+
+export const appLinks = apps.map(({ slug, url }) => ({
+  url,
   text: `${slug}.wasm`,
 }));

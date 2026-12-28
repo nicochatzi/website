@@ -11,6 +11,7 @@
 # next.js
 /.next/
 /out/
+/public/apps/halo/
 /next-env.d.ts
 
 # production

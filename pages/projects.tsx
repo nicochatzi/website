@@ -26,7 +26,8 @@ function ProjectFolder({ id, title, children }: BranchProps) {
 
 function ProjectEntry({ id, title, children }: BranchProps) {
   return (
-    <details className="project-entry">
+    // A fragment link opens its enclosing details before React hydrates.
+    <details className="project-entry" suppressHydrationWarning>
       <summary className="font-medium">{title}</summary>
       <div id={id} className="mt-3 mb-7 scroll-mt-14 ps-6 sm:ps-8">
         <Prose>{children}</Prose>

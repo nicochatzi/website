@@ -32,7 +32,7 @@ function renderFeed(posts: PublishedPosts, updated: Date) {
     ...apps.map((app) => ({
       title: app.title,
       description: app.description,
-      url: `${site_url}/apps/${app.slug}`,
+      url: `${site_url}${app.url}`,
       date: app.publishedAt,
       categories: ["apps"],
     })),
