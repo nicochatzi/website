@@ -3,6 +3,13 @@ description: Compile the WebAssembly modules and export the site for deployment
 runs:
   using: composite
   steps:
+    - name: Check new commit messages
+      if: github.event_name == 'pull_request' || github.event_name == 'push'
+      shell: bash
+      env:
+        BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+      run: node scripts/check-commit.mjs --range "$BASE..$HEAD"
     - name: Compile the WebAssembly app
       shell: bash
       working-directory: ${{ runner.temp }}

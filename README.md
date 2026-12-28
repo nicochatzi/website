@@ -19,6 +19,22 @@ Run `pnpm lint` and `pnpm build` to check the site and export it to `out/`.
 Run `pnpm start` to preview the export at `http://127.0.0.1:3000`.
 Use `pnpm audit` and `pnpm audit signatures` to repeat the CI security checks.
 
+### Git hooks
+
+Run `prek install` or `pre-commit install` once per clone. Both install the
+formatting and lint checks and the commit message hook. Biome checks staged
+TypeScript files. Changes under `wasm/` trigger `pnpm lint:zig` for Zig sources.
+Run `pnpm lint:fix` or `zig fmt wasm` to fix formatting, then stage the changes.
+
+Use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/),
+for example `fix(pond): smooth ripples` or `feat!: change the audio API`.
+Allowed types are `build`, `chore`, `ci`, `docs`, `feat`, `fix`, `perf`,
+`refactor`, `revert`, `style`, and `test`. Separate the body with a blank line.
+CI checks every new commit in pull requests and pushes to `main`, including
+the final squash or merge message.
+
+### Instruments
+
 To make another instrument, start with [adding a little app](adding-an-app.md).
 
 After editing `wasm/lissa.zig`, run `pnpm build:lissa` with Zig 0.17.1
