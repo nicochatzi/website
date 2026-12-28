@@ -30,6 +30,11 @@ export class InstrumentOutput {
   private closing = false;
 
   constructor(instrument: keyof typeof trimDb) {
+    // iOS puts Web Audio in the ambient category, which the silent switch mutes.
+    const { audioSession } = navigator as Navigator & {
+      audioSession?: { type: string };
+    };
+    if (audioSession) audioSession.type = "playback";
     this.input.gain.value = 10 ** (trimDb[instrument] / 20);
     const output = this.context.createGain();
     output.gain.value = 10 ** (6 / 20);
