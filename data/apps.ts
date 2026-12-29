@@ -69,6 +69,15 @@ export const instruments = [
     publishedAt: "2026-12-29T13:00:00Z",
     url: "/apps/over/",
   },
+  {
+    slug: "llax",
+    title: "llax",
+    metaTitle: "llax, an instrument that turns parallax into sound",
+    description:
+      "Travel past layers of hills and towers, each one heard as a voice, and shape their pace and depth.",
+    publishedAt: "2026-12-29T12:15:00Z",
+    url: "/apps/llax/",
+  },
 ];
 
 export const appletPages = applets.map((app) => ({

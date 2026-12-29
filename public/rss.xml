@@ -9,9 +9,9 @@
             <link>https://htz.dev</link>
         </image>
         <generator>RSS for Node</generator>
-        <lastBuildDate>Tue, 29 Dec 2026 11:33:57 GMT</lastBuildDate>
+        <lastBuildDate>Tue, 29 Dec 2026 11:58:24 GMT</lastBuildDate>
         <atom:link href="https://htz.dev/rss.xml" rel="self" type="application/rss+xml"/>
-        <pubDate>Tue, 29 Dec 2026 11:33:57 GMT</pubDate>
+        <pubDate>Tue, 29 Dec 2026 11:58:24 GMT</pubDate>
         <copyright><![CDATA[All rights reserved 2026, nico]]></copyright>
         <item>
             <title><![CDATA[over]]></title>
@@ -20,6 +20,14 @@
             <guid isPermaLink="true">https://htz.dev/apps/over/</guid>
             <category><![CDATA[apps]]></category>
             <pubDate>Tue, 29 Dec 2026 13:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[llax]]></title>
+            <description><![CDATA[Travel past layers of hills and towers, each one heard as a voice, and shape their pace and depth.]]></description>
+            <link>https://htz.dev/apps/llax/</link>
+            <guid isPermaLink="true">https://htz.dev/apps/llax/</guid>
+            <category><![CDATA[apps]]></category>
+            <pubDate>Tue, 29 Dec 2026 12:15:00 GMT</pubDate>
         </item>
         <item>
             <title><![CDATA[halo]]></title>

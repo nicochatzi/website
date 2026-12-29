@@ -180,11 +180,14 @@ importers:
   .:
     dependencies:
       '@htz/design':
-        specifier: github:nicochatzi/design#c72c28dfa78c8ee2f15bb0cb5275d7564a8c148e
-        version: https://codeload.github.com/nicochatzi/design/tar.gz/c72c28dfa78c8ee2f15bb0cb5275d7564a8c148e(@resvg/resvg-js@2.6.2)(fontkit@3.1.1)
+        specifier: github:nicochatzi/design#7223fc7561a378305331f8762da38e78e059e62c
+        version: https://codeload.github.com/nicochatzi/design/tar.gz/7223fc7561a378305331f8762da38e78e059e62c(@resvg/resvg-js@2.6.2)(fontkit@3.1.1)
       '@htz/halo-demo':
         specifier: file:vendor/halo-demo.tgz
         version: file:vendor/halo-demo.tgz
+      '@htz/llax':
+        specifier: file:vendor/llax.tgz
+        version: file:vendor/llax.tgz
       '@htz/over':
         specifier: file:vendor/over.tgz
         version: file:vendor/over.tgz
@@ -369,8 +372,8 @@ packages:
   '@fontsource-variable/jetbrains-mono@5.3.1':
     resolution: {integrity: sha512-vMT6GZLekHGSS+WxmiIcIiA7rStudDPKVMNezDVonS/8cVB12vyF0bhGAHWWBJuTq4c8VYf36/N+eMLhlPsQBg==}
 
-  '@htz/design@https://codeload.github.com/nicochatzi/design/tar.gz/c72c28dfa78c8ee2f15bb0cb5275d7564a8c148e':
-    resolution: {gitHosted: true, integrity: sha512-DTaEihbPEPMyvSaN2vC/qmQExHCQJhJquvaY95DctozjqC64SzHnTpHsEDIGt3ajUIbDFLdzmSOfhfMaGaHjPw==, tarball: https://codeload.github.com/nicochatzi/design/tar.gz/c72c28dfa78c8ee2f15bb0cb5275d7564a8c148e}
+  '@htz/design@https://codeload.github.com/nicochatzi/design/tar.gz/7223fc7561a378305331f8762da38e78e059e62c':
+    resolution: {gitHosted: true, integrity: sha512-oUn7TW/jJjCyDKLApMrH2oX0d5Zsn066qnV1I0m87X79LbATYOV7wTMTmT+2++6bFBrVvTxneQ3biLGWm0gYMA==, tarball: https://codeload.github.com/nicochatzi/design/tar.gz/7223fc7561a378305331f8762da38e78e059e62c}
     version: 0.1.0
     engines: {node: '>=22'}
     hasBin: true
@@ -386,6 +389,10 @@ packages:
   '@htz/halo-demo@file:vendor/halo-demo.tgz':
     resolution: {integrity: sha512-HBf+/9lkdkZNZs7KxsfpW6F+0Fu29Su4+DBeMIlmVxys7/CO2HugwIuYRJTp8MMzKMt2Ansqu3p+wVwRmcJDEw==, tarball: file:vendor/halo-demo.tgz}
     version: 0.1.0-git.d35b50dee5b2f9dc5306b94010124b005d865231
+
+  '@htz/llax@file:vendor/llax.tgz':
+    resolution: {integrity: sha512-OSMUyD3Nf0i0GGGr/ViWZvos23PX4FVMvNoItD9ZDWqBGhgbQvN2lXg5VKkEPw2yzndBhoh7+Ga9IrP11yv3Mw==, tarball: file:vendor/llax.tgz}
+    version: 0.1.0-git.54cfcb11e4cbcce70c64e424546075b88261b46d
 
   '@htz/over@file:vendor/over.tgz':
     resolution: {integrity: sha512-k/2kwKLsrgKAP1MKH5zzMHy2HRh2vrQzosHosRPBvNplmegpc71VDWWHIC+jUyixXzJ1ckwJmoFomxwVJUEUKA==, tarball: file:vendor/over.tgz}
@@ -2147,7 +2154,7 @@ snapshots:
 
   '@fontsource-variable/jetbrains-mono@5.3.1': {}
 
-  '@htz/design@https://codeload.github.com/nicochatzi/design/tar.gz/c72c28dfa78c8ee2f15bb0cb5275d7564a8c148e(@resvg/resvg-js@2.6.2)(fontkit@3.1.1)':
+  '@htz/design@https://codeload.github.com/nicochatzi/design/tar.gz/7223fc7561a378305331f8762da38e78e059e62c(@resvg/resvg-js@2.6.2)(fontkit@3.1.1)':
     dependencies:
       '@fontsource-variable/figtree': 5.3.1
       '@fontsource-variable/jetbrains-mono': 5.3.1
@@ -2156,6 +2163,8 @@ snapshots:
       fontkit: 3.1.1
 
   '@htz/halo-demo@file:vendor/halo-demo.tgz': {}
+
+  '@htz/llax@file:vendor/llax.tgz': {}
 
   '@htz/over@file:vendor/over.tgz': {}
 

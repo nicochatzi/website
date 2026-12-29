@@ -50,8 +50,10 @@ runs:
         for page in index apps projects; do
           grep -Fq 'href="/apps/halo/"' "out/$page.html"
         done
-        for page in index apps; do grep -Fq 'href="/apps/over/"' "out/$page.html"; done
-        for app in halo-demo over; do
+        for app in over llax; do
+          for page in index apps; do grep -Fq "href=\"/apps/$app/\"" "out/$page.html"; done
+        done
+        for app in halo-demo over llax; do
           test -s "out/apps/${app%-demo}/index.html"
           test -s "out/apps/${app%-demo}"/assets/worklet-*.js
           diff -r -x index.html -x 'favicon.*' -x apple-touch-icon.png "node_modules/@htz/$app/dist" "out/apps/${app%-demo}"
@@ -64,12 +66,15 @@ runs:
           cmp "node_modules/@htz/design/identity/export/htz/$icon" "out/$icon"
           cmp "node_modules/@htz/design/identity/export/halo/$icon" "out/apps/halo/$icon"
           cmp "node_modules/@htz/design/identity/export/over/$icon" "out/apps/over/$icon"
+          cmp "node_modules/@htz/design/identity/export/llax/$icon" "out/apps/llax/$icon"
         done
         grep -Fq 'https://htz.dev/social/halo.png' out/apps/halo/index.html
         grep -Fq 'https://htz.dev/social/over.png' out/apps/over/index.html
+        grep -Fq 'https://htz.dev/social/llax.png' out/apps/llax/index.html
         # The name must be the inline drawing.
         drawing=$(grep -o ' d="[^"]*"' node_modules/@htz/design/identity/svg/lockup.svg | head -1)
         test -n "$drawing"
         for page in index about; do grep -Fq "$drawing" "out/$page.html"; done
         node -e "new WebAssembly.Module(require('node:fs').readFileSync(process.argv[1]))" out/apps/halo/assets/halo-*.wasm
         node -e "new WebAssembly.Module(require('node:fs').readFileSync(process.argv[1]))" out/apps/over/assets/over-*.wasm
+        node -e "new WebAssembly.Module(require('node:fs').readFileSync(process.argv[1]))" out/apps/llax/assets/llax-*.wasm

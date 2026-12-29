@@ -11,6 +11,7 @@ if (process.env.NODE_ENV === "development") {
   nextConfig.rewrites = async () => [
     { source: "/apps/halo", destination: "/apps/halo/index.html" },
     { source: "/apps/over", destination: "/apps/over/index.html" },
+    { source: "/apps/llax", destination: "/apps/llax/index.html" },
   ];
 } else {
   nextConfig.output = "export";

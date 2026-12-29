@@ -18,6 +18,7 @@ for (const file of [...icons, "avatar.png"]) cpSync(`${identity}/htz/${file}`, `
 const packages = {
   halo: { name: "@htz/halo-demo", shell: "demo" },
   over: { name: "@htz/over", shell: "over" },
+  llax: { name: "@htz/llax", shell: "llax" },
 };
 // An instrument without a drawn preview would get one made from its title, like an applet.
 const drawn = ["htz", ...instruments.map(({ slug }) => slug)].filter((name) =>

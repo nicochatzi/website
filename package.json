@@ -28,8 +28,9 @@
     "format": "biome format --write"
   },
   "dependencies": {
-    "@htz/design": "github:nicochatzi/design#c72c28dfa78c8ee2f15bb0cb5275d7564a8c148e",
+    "@htz/design": "github:nicochatzi/design#7223fc7561a378305331f8762da38e78e059e62c",
     "@htz/halo-demo": "file:vendor/halo-demo.tgz",
+    "@htz/llax": "file:vendor/llax.tgz",
     "@htz/over": "file:vendor/over.tgz",
     "@sindresorhus/slugify": "4.0.1",
     "clsx": "2.1.1",
