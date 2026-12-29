@@ -180,8 +180,8 @@ importers:
   .:
     dependencies:
       '@htz/design':
-        specifier: github:nicochatzi/design#e4bf7a1044610e123d4175a5cdbf21b24db6cd1f
-        version: https://codeload.github.com/nicochatzi/design/tar.gz/e4bf7a1044610e123d4175a5cdbf21b24db6cd1f(@resvg/resvg-js@2.6.2)(fontkit@3.1.1)
+        specifier: github:nicochatzi/design#c72c28dfa78c8ee2f15bb0cb5275d7564a8c148e
+        version: https://codeload.github.com/nicochatzi/design/tar.gz/c72c28dfa78c8ee2f15bb0cb5275d7564a8c148e(@resvg/resvg-js@2.6.2)(fontkit@3.1.1)
       '@htz/halo-demo':
         specifier: file:vendor/halo-demo.tgz
         version: file:vendor/halo-demo.tgz
@@ -369,8 +369,8 @@ packages:
   '@fontsource-variable/jetbrains-mono@5.3.1':
     resolution: {integrity: sha512-vMT6GZLekHGSS+WxmiIcIiA7rStudDPKVMNezDVonS/8cVB12vyF0bhGAHWWBJuTq4c8VYf36/N+eMLhlPsQBg==}
 
-  '@htz/design@https://codeload.github.com/nicochatzi/design/tar.gz/e4bf7a1044610e123d4175a5cdbf21b24db6cd1f':
-    resolution: {gitHosted: true, integrity: sha512-i1+IZFqqtjzsdI6wXSzDTcQoF0zmGPerodOE92rYmFNI+cZR51tWaAPEgOZowjLIwackik3jSvnin4cZhzRucA==, tarball: https://codeload.github.com/nicochatzi/design/tar.gz/e4bf7a1044610e123d4175a5cdbf21b24db6cd1f}
+  '@htz/design@https://codeload.github.com/nicochatzi/design/tar.gz/c72c28dfa78c8ee2f15bb0cb5275d7564a8c148e':
+    resolution: {gitHosted: true, integrity: sha512-DTaEihbPEPMyvSaN2vC/qmQExHCQJhJquvaY95DctozjqC64SzHnTpHsEDIGt3ajUIbDFLdzmSOfhfMaGaHjPw==, tarball: https://codeload.github.com/nicochatzi/design/tar.gz/c72c28dfa78c8ee2f15bb0cb5275d7564a8c148e}
     version: 0.1.0
     engines: {node: '>=22'}
     hasBin: true
@@ -2147,7 +2147,7 @@ snapshots:
 
   '@fontsource-variable/jetbrains-mono@5.3.1': {}
 
-  '@htz/design@https://codeload.github.com/nicochatzi/design/tar.gz/e4bf7a1044610e123d4175a5cdbf21b24db6cd1f(@resvg/resvg-js@2.6.2)(fontkit@3.1.1)':
+  '@htz/design@https://codeload.github.com/nicochatzi/design/tar.gz/c72c28dfa78c8ee2f15bb0cb5275d7564a8c148e(@resvg/resvg-js@2.6.2)(fontkit@3.1.1)':
     dependencies:
       '@fontsource-variable/figtree': 5.3.1
       '@fontsource-variable/jetbrains-mono': 5.3.1

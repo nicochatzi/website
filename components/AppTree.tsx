@@ -1,8 +1,9 @@
 import halo from "@htz/design/identity/svg/halo-16.svg";
+import over from "@htz/design/identity/svg/over-16.svg";
 import { appletPages, instruments } from "@/data/apps";
 import { type TreeItem, TreeList } from "./TreeList";
 
-const icons: Record<string, string> = { halo };
+const icons: Record<string, string> = { halo, over };
 
 interface AppTreeProps {
   expandApplets?: boolean;

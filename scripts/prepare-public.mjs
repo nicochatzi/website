@@ -19,7 +19,7 @@ const packages = {
   halo: { name: "@htz/halo-demo", shell: "demo" },
   over: { name: "@htz/over", shell: "over" },
 };
-// An instrument without a drawn preview gets one made from its title, like an applet.
+// An instrument without a drawn preview would get one made from its title, like an applet.
 const drawn = ["htz", ...instruments.map(({ slug }) => slug)].filter((name) =>
   existsSync(`${identity}/social/${name}.png`),
 );

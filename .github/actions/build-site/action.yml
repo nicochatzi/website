@@ -63,8 +63,7 @@ runs:
         for icon in favicon.svg favicon.ico apple-touch-icon.png; do
           cmp "node_modules/@htz/design/identity/export/htz/$icon" "out/$icon"
           cmp "node_modules/@htz/design/identity/export/halo/$icon" "out/apps/halo/$icon"
-          # over has no icon of its own yet.
-          cmp "node_modules/@htz/design/identity/export/htz/$icon" "out/apps/over/$icon"
+          cmp "node_modules/@htz/design/identity/export/over/$icon" "out/apps/over/$icon"
         done
         grep -Fq 'https://htz.dev/social/halo.png' out/apps/halo/index.html
         grep -Fq 'https://htz.dev/social/over.png' out/apps/over/index.html
