@@ -64,14 +64,14 @@ const root = '<div id="root"></div>';
 assert.equal(page.split(title).length, 2, "halo's page needs exactly one title");
 assert.equal(page.split(root).length, 2, "halo's page needs exactly one empty root");
 assert.doesNotMatch(page, /rel="(icon|canonical)"|og:/, "halo now has its own tags, so remove these");
-// Shown until halo starts, and to anyone reading without scripts. React replaces it.
-const opening = `<div class="demo">
+// For readers without scripts. Everyone else sees only the instrument.
+const opening = `<noscript><div class="demo">
         <header><h1>${halo.title}</h1></header>
         <div style="display: grid; height: 100%; place-content: center; gap: var(--space-16); padding: var(--space-24); color: var(--ink); font: var(--type-16) / var(--lead-text) var(--face-mono)">
           <p>${halo.description}</p>
           <p><a href="/apps">← all apps</a></p>
         </div>
-      </div>`;
+      </div></noscript>`;
 writeFileSync(
   `${out}/index.html`,
   page

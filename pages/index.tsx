@@ -1,5 +1,4 @@
 import type { InferGetStaticPropsType } from "next";
-import Link from "next/link";
 import { AppTree } from "@/components/AppTree";
 import { Lockup } from "@/components/Lockup";
 import { Page } from "@/components/Page";
@@ -24,12 +23,6 @@ export default function Home({
       title={<Lockup className="h-[0.735em]" />}
       metaTitle="browser instruments by Nicolas Chatzigianis"
       metaDescription={`${siteConfig.siteDescription} Made by Nicolas Chatzigianis.`}
-      description={
-        <p>
-          Small <Link href="/apps">instruments</Link> you can play in the
-          browser. Made by <Link href="/about">Nicolas Chatzigianis</Link>.
-        </p>
-      }
     >
       <AppTree
         items={[

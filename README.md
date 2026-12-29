@@ -62,7 +62,7 @@ touch surface. Commit `vendor/halo-demo.tgz` and `pnpm-lock.yaml` together.
 The package records the source revision in its version and in `NOTICES.txt`.
 Both dev and production regenerate `public/apps/halo/` from the package.
 `scripts/prepare-public.mjs` does this and adds the title, icons, search and link preview tags
-to its page, with a short description to read before the instrument starts.
+to its page, with a short description for readers without scripts.
 
 #### Icons and link previews
 
