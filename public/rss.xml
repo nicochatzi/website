@@ -9,10 +9,18 @@
             <link>https://htz.dev</link>
         </image>
         <generator>RSS for Node</generator>
-        <lastBuildDate>Mon, 28 Dec 2026 14:08:34 GMT</lastBuildDate>
+        <lastBuildDate>Tue, 29 Dec 2026 11:33:57 GMT</lastBuildDate>
         <atom:link href="https://htz.dev/rss.xml" rel="self" type="application/rss+xml"/>
-        <pubDate>Mon, 28 Dec 2026 14:08:34 GMT</pubDate>
+        <pubDate>Tue, 29 Dec 2026 11:33:57 GMT</pubDate>
         <copyright><![CDATA[All rights reserved 2026, nico]]></copyright>
+        <item>
+            <title><![CDATA[over]]></title>
+            <description><![CDATA[Listen to a phrase that records itself and plays back worn copies, and shape how they fade.]]></description>
+            <link>https://htz.dev/apps/over/</link>
+            <guid isPermaLink="true">https://htz.dev/apps/over/</guid>
+            <category><![CDATA[apps]]></category>
+            <pubDate>Tue, 29 Dec 2026 13:00:00 GMT</pubDate>
+        </item>
         <item>
             <title><![CDATA[halo]]></title>
             <description><![CDATA[Play along with shifting chords, bass and plucked notes on a folding surface.]]></description>

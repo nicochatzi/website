@@ -185,6 +185,9 @@ importers:
       '@htz/halo-demo':
         specifier: file:vendor/halo-demo.tgz
         version: file:vendor/halo-demo.tgz
+      '@htz/over':
+        specifier: file:vendor/over.tgz
+        version: file:vendor/over.tgz
       '@sindresorhus/slugify':
         specifier: 4.0.1
         version: 4.0.1
@@ -383,6 +386,10 @@ packages:
   '@htz/halo-demo@file:vendor/halo-demo.tgz':
     resolution: {integrity: sha512-HBf+/9lkdkZNZs7KxsfpW6F+0Fu29Su4+DBeMIlmVxys7/CO2HugwIuYRJTp8MMzKMt2Ansqu3p+wVwRmcJDEw==, tarball: file:vendor/halo-demo.tgz}
     version: 0.1.0-git.d35b50dee5b2f9dc5306b94010124b005d865231
+
+  '@htz/over@file:vendor/over.tgz':
+    resolution: {integrity: sha512-k/2kwKLsrgKAP1MKH5zzMHy2HRh2vrQzosHosRPBvNplmegpc71VDWWHIC+jUyixXzJ1ckwJmoFomxwVJUEUKA==, tarball: file:vendor/over.tgz}
+    version: 0.1.0-git.1410812cef5de163b54806a8d6abfb590db61cc5
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -2149,6 +2156,8 @@ snapshots:
       fontkit: 3.1.1
 
   '@htz/halo-demo@file:vendor/halo-demo.tgz': {}
+
+  '@htz/over@file:vendor/over.tgz': {}
 
   '@img/colour@1.1.0':
     optional: true

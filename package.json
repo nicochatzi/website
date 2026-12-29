@@ -30,6 +30,7 @@
   "dependencies": {
     "@htz/design": "github:nicochatzi/design#e4bf7a1044610e123d4175a5cdbf21b24db6cd1f",
     "@htz/halo-demo": "file:vendor/halo-demo.tgz",
+    "@htz/over": "file:vendor/over.tgz",
     "@sindresorhus/slugify": "4.0.1",
     "clsx": "2.1.1",
     "date-fns": "4.4.0",

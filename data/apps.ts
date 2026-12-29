@@ -60,6 +60,15 @@ export const instruments = [
     publishedAt: "2026-12-28T13:30:00Z",
     url: "/apps/halo/",
   },
+  {
+    slug: "over",
+    title: "over",
+    metaTitle: "over, an instrument that remembers what it played",
+    description:
+      "Listen to a phrase that records itself and plays back worn copies, and shape how they fade.",
+    publishedAt: "2026-12-29T13:00:00Z",
+    url: "/apps/over/",
+  },
 ];
 
 export const appletPages = applets.map((app) => ({

@@ -50,9 +50,12 @@ runs:
         for page in index apps projects; do
           grep -Fq 'href="/apps/halo/"' "out/$page.html"
         done
-        test -s out/apps/halo/index.html
-        test -s out/apps/halo/assets/worklet-*.js
-        diff -r -x index.html -x 'favicon.*' -x apple-touch-icon.png node_modules/@htz/halo-demo/dist out/apps/halo
+        for page in index apps; do grep -Fq 'href="/apps/over/"' "out/$page.html"; done
+        for app in halo-demo over; do
+          test -s "out/apps/${app%-demo}/index.html"
+          test -s "out/apps/${app%-demo}"/assets/worklet-*.js
+          diff -r -x index.html -x 'favicon.*' -x apple-touch-icon.png "node_modules/@htz/$app/dist" "out/apps/${app%-demo}"
+        done
         # Every preview image a page names must be in the export.
         grep -rhoE 'content="https://htz.dev/social/[^"]+"' out --include='*.html' | sort -u | cut -d/ -f4- | tr -d '"' > previews
         test -s previews
@@ -60,10 +63,14 @@ runs:
         for icon in favicon.svg favicon.ico apple-touch-icon.png; do
           cmp "node_modules/@htz/design/identity/export/htz/$icon" "out/$icon"
           cmp "node_modules/@htz/design/identity/export/halo/$icon" "out/apps/halo/$icon"
+          # over has no icon of its own yet.
+          cmp "node_modules/@htz/design/identity/export/htz/$icon" "out/apps/over/$icon"
         done
         grep -Fq 'https://htz.dev/social/halo.png' out/apps/halo/index.html
+        grep -Fq 'https://htz.dev/social/over.png' out/apps/over/index.html
         # The name must be the inline drawing.
         drawing=$(grep -o ' d="[^"]*"' node_modules/@htz/design/identity/svg/lockup.svg | head -1)
         test -n "$drawing"
         for page in index about; do grep -Fq "$drawing" "out/$page.html"; done
         node -e "new WebAssembly.Module(require('node:fs').readFileSync(process.argv[1]))" out/apps/halo/assets/halo-*.wasm
+        node -e "new WebAssembly.Module(require('node:fs').readFileSync(process.argv[1]))" out/apps/over/assets/over-*.wasm

@@ -51,7 +51,7 @@ new version, start with a clean software checkout with dependencies installed
 and the Halo toolchain set up (`just halo-setup`). From the website root run
 
 ```sh
-sh scripts/pack-halo.sh /path/to/software
+sh scripts/pack-instrument.sh /path/to/software halo-demo
 pnpm update @htz/halo-demo
 pnpm build
 pnpm start
@@ -63,6 +63,13 @@ The package records the source revision in its version and in `NOTICES.txt`.
 Both dev and production regenerate `public/apps/halo/` from the package.
 `scripts/prepare-public.mjs` does this and adds the title, icons, search and link preview tags
 to its page, with a short description for readers without scripts.
+
+#### over
+
+[over](https://htz.dev/apps/over/) records what it plays and plays back worn copies. It lives in
+`apps/over` in the software repository and is released the same way, with `over` in place of
+`halo-demo` and `@htz/over`. It has no icon of its own yet, so its page uses the htz icons and a
+link preview made from its title.
 
 #### Icons and link previews
 
