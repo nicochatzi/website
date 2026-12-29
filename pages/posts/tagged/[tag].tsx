@@ -20,6 +20,7 @@ const Posts: NextPage<PostsProps> = ({ tag, posts }) => {
   return (
     <Page
       title={`#${tag}`}
+      metaDescription={`Posts by Nicolas Chatzigianis tagged #${tag}.`}
       description={<Link href="/posts">← all posts</Link>}
     >
       <PostList posts={posts} />

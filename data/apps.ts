@@ -2,6 +2,7 @@ export const applets = [
   {
     slug: "lissa",
     title: "lissa",
+    metaTitle: "lissa, hear a 3D Lissajous curve",
     description:
       "Draw a 3D Lissajous curve and hear the oscillators behind it.",
     publishedAt: "2026-11-20T10:37:30Z",
@@ -9,6 +10,7 @@ export const applets = [
   {
     slug: "flock",
     title: "flock",
+    metaTitle: "flock, a granular sampler played by birds",
     description:
       "Steer a flock of birds through a sample to shape a granular instrument.",
     publishedAt: "2026-11-20T11:00:59Z",
@@ -16,6 +18,7 @@ export const applets = [
   {
     slug: "pond",
     title: "pond",
+    metaTitle: "pond, play water with three tuned pickups",
     description:
       "Drop stones and drag wakes across a pond with three tuned pickups.",
     publishedAt: "2026-11-20T11:36:53Z",
@@ -23,6 +26,7 @@ export const applets = [
   {
     slug: "moons",
     title: "moons",
+    metaTitle: "moons, a chord shaped by orbiting shadows",
     description:
       "Shape a Lydian chord with the moving shadows of three orbiting moons.",
     publishedAt: "2026-11-20T12:57:08Z",
@@ -30,6 +34,7 @@ export const applets = [
   {
     slug: "chladni",
     title: "chladni",
+    metaTitle: "chladni, play a vibrating Chladni plate",
     description:
       "Glide between notes and watch grains of sand trace Chladni figures on a vibrating plate.",
     publishedAt: "2026-11-20T14:30:19Z",
@@ -37,6 +42,7 @@ export const applets = [
   {
     slug: "vein",
     title: "vein",
+    metaTitle: "vein, play a growing network",
     description:
       "Feed a branching network and hear its pulses arrive as paths grow and fade.",
     publishedAt: "2026-11-20T15:02:35Z",
@@ -48,6 +54,7 @@ export const instruments = [
   {
     slug: "halo",
     title: "halo",
+    metaTitle: "halo, an instrument that plays itself",
     description:
       "Play along with shifting chords, bass and plucked notes on a folding surface.",
     publishedAt: "2026-12-28T13:30:00Z",

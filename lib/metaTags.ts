@@ -1,5 +1,9 @@
 import siteConfig from "../data/siteConfig.ts";
 
+/** GitHub Pages also serves /about as /about.html, and / as /index.html. */
+export const publicPath = (asPath: string) =>
+  asPath.split(/[?#]/)[0].replace(/(\/index)?\.html$/, "") || "/";
+
 /** Search and link preview tags. Previews need absolute URLs. */
 export function metaTags({
   title,

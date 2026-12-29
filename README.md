@@ -61,7 +61,8 @@ Open `/apps`, choose `halo` under `instruments/` and check playback, the four kn
 touch surface. Commit `vendor/halo-demo.tgz` and `pnpm-lock.yaml` together.
 The package records the source revision in its version and in `NOTICES.txt`.
 Both dev and production regenerate `public/apps/halo/` from the package.
-`scripts/prepare-public.mjs` does this and adds the icon and link preview tags to its page.
+`scripts/prepare-public.mjs` does this and adds the title, icons, search and link preview tags
+to its page, with a short description to read before the instrument starts.
 
 #### Icons and link previews
 
@@ -70,6 +71,14 @@ and makes a 1200 by 630 preview image in `public/social/` for every applet and
 published post, from its title. It runs before `pnpm dev` and `pnpm build`, and Git
 ignores what it makes. A title may only use characters that JetBrains Mono has;
 otherwise the build stops and names the character.
+
+#### Search
+
+`metaTitle` and `metaDescription` set what a search result shows. They go in
+`data/apps.ts` for an app and in the front matter for a post, about and projects.
+`scripts/prepare-public.mjs` writes `sitemap.xml`. CI runs `scripts/check-export.mjs`
+to check that every page in it exists, names itself as canonical and has its own
+title and description.
 
 #### Applets
 

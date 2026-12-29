@@ -13,7 +13,11 @@ interface HomeProps {
 const PostsPage: NextPage<HomeProps> = ({ posts }) => {
   return (
     <>
-      <Page title="posts" description={""}>
+      <Page
+        title="posts"
+        metaTitle="technical notes by Nicolas Chatzigianis"
+        metaDescription="Notes on moving files with rclone, working in Vim and getting started with embedded Rust."
+      >
         <PostList posts={posts} />
       </Page>
       <Socials />

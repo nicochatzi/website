@@ -1,6 +1,6 @@
 import type { GetStaticProps, NextPage } from "next";
 import { MDXRemote } from "next-mdx-remote";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect, useRef } from "react";
 import { components } from "@/components/MDX";
 import { Page } from "@/components/Page";
 import { Prose } from "@/components/Prose";
@@ -36,7 +36,43 @@ function ProjectEntry({ id, title, children }: BranchProps) {
   );
 }
 
-const projectComponents = { ...components, ProjectFolder, ProjectEntry };
+interface ClipProps {
+  src: string;
+  label: string;
+  width: string;
+  height: string;
+}
+
+/** A silent loop. autoPlay would download it while its entry is closed. */
+function Clip({ src, label, width, height }: ClipProps) {
+  const video = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const element = video.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      // A browser may refuse to play, for example in low power mode.
+      if (entry.isIntersecting) element.play().catch(() => {});
+      else element.pause();
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <video
+      ref={video}
+      src={src}
+      aria-label={label}
+      width={width}
+      height={height}
+      preload="none"
+      playsInline
+      loop
+      muted
+    />
+  );
+}
+
+const projectComponents = { ...components, ProjectFolder, ProjectEntry, Clip };
 
 const Project: NextPage<MdxProps> = ({ frontMatter, mdx }) => (
   <Page {...frontMatter}>

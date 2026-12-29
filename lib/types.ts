@@ -15,6 +15,8 @@ export type MDXFrontMatter = {
   title: string;
   description?: string;
   subtitle?: string;
+  metaTitle?: string;
+  metaDescription?: string;
   date: string;
   tags?: Array<string>;
   published?: boolean;

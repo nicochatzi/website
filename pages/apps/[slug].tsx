@@ -13,6 +13,7 @@ import { Page } from "@/components/Page";
 import { Pond } from "@/components/pond/Pond";
 import { Vein } from "@/components/vein/Vein";
 import { applets } from "@/data/apps";
+import siteConfig from "@/data/siteConfig";
 
 const appletComponents = {
   lissa: Lissa,
@@ -50,6 +51,7 @@ export const getStaticProps = (({ params }) => {
 
 export default function AppPage({
   title,
+  metaTitle,
   description,
   slug,
   moved,
@@ -61,7 +63,7 @@ export default function AppPage({
         <Head>
           <title>{`htz · ${title}`}</title>
           <meta httpEquiv="refresh" content={`0;url=${href}`} />
-          <link rel="canonical" href={href} />
+          <link rel="canonical" href={siteConfig.siteUrl + href} />
         </Head>
         <Link href={href}>Open {title}</Link>
       </>
@@ -71,6 +73,7 @@ export default function AppPage({
   return (
     <Page
       title={title}
+      metaTitle={metaTitle}
       metaDescription={description}
       thumbnail={`/social/${slug}.png`}
     >

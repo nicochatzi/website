@@ -4,12 +4,14 @@ import { onlyText } from "react-children-utilities";
 import { Prose } from "@/components/Prose";
 import siteConfig from "@/data/siteConfig";
 import { formatDate } from "@/lib/formatDate";
-import { metaTags } from "@/lib/metaTags";
+import { metaTags, publicPath } from "@/lib/metaTags";
 
 interface PageProps {
   date?: string;
   title: string | React.ReactNode;
   description?: string | React.ReactNode;
+  /** For the browser tab and search, when the visible title is too short. */
+  metaTitle?: string;
   /** For search and link previews, when the page does not show it. */
   metaDescription?: string;
   thumbnail?: string;
@@ -19,20 +21,17 @@ export const Page: React.FC<PageProps> = ({
   date,
   title,
   description,
+  metaTitle = onlyText(title),
   metaDescription = typeof description === "string" ? description : "",
   thumbnail,
   children,
 }) => {
   const { pathname, asPath } = useRouter();
-  const tabTitle =
-    pathname === "/"
-      ? siteConfig.siteName
-      : `${siteConfig.siteName} · ${onlyText(title)}`;
-  const path = asPath.split(/[?#]/)[0];
+  const path = publicPath(asPath);
   return (
     <>
       <Head>
-        <title>{tabTitle}</title>
+        <title>{`${siteConfig.siteName} · ${metaTitle}`}</title>
         <link rel="canonical" href={siteConfig.siteUrl + path} />
         {metaTags({
           title: pathname === "/" ? siteConfig.siteName : onlyText(title),
